@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='5' fill='%2311090F'/%3E%3C/svg%3E">
+<title>[Copy: name]</title>
+<!--
+  Sample of the modernist-miro skill. One visit of the tapestry, not a specific site.
+  ?seed= replays a visit. A load without it draws a new one.
+  ?replay plays the entrance chain. The R key does the same. Neither is a visitor control.
+  Instrument Sans, SIL Open Font License. License text: fonts/OFL-InstrumentSans.txt
+-->
+<script>
+/* ========== SITE_COPY ==========
+   The page author writes every visitor-facing string.
+   The builder never drafts page copy.
+   Replace each [Copy: ...] with those words.
+   The same words are repeated in the markup so the page still reads with scripts off.
+   ================================= */
+var SITE_COPY = {
+  name: "[Copy: name]",
+  pages: [
+    { id: "index", title: "[Copy: Index]", text: "[Copy: index]" },
+    { id: "north-room", title: "[Copy: North Room]", text: "[Copy: north room]" },
+    { id: "signal", title: "[Copy: Signal]", text: "[Copy: signal]" },
+    { id: "plain-table", title: "[Copy: Plain Table]", text: "[Copy: plain table]" },
+    { id: "studio", title: "[Copy: Studio]", text: "[Copy: studio]" },
+    { id: "contact", title: "[Copy: Contact]", text: "[Copy: contact]" }
+  ]
+};
+
+/* ========== BUILD ==========
+   Decisions made with the builder, baked into this page.
+   Visitors never see these.
+   =========================== */
+var BUILD = {
+  chainOnFirstVisit: true,
+  replay: "builder",
+  fixedSeed: null,
+  bead: { min: 0.55, max: 1.5, pxPerSecond: 520, corner: 0.62, settle: 0.24, squash: 0.14, ease: "gentle" }
+};
+</script>
+<script>document.documentElement.classList.add("is-woven");</script>
+<style>
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("data:font/woff2;base64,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") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --cream: #F0DED5;
+  --red: #B90103;
+  --blue: #0E4781;
+  --ochre: #CB7802;
+  --green: #174F42;
+  --ink: #11090F;
+  --px: 0;
+  --py: 0;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: "Instrument Sans", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.45;
+  font-synthesis: none;
+}
+
+body {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(74, 42, 36, 0.055) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(92, 54, 44, 0.04) 0 1px,
+      transparent 1px 5px
+    );
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 6;
+  padding: 0.55rem 0.8rem;
+  background: var(--cream);
+  color: var(--ink);
+  transform: translateY(-160%);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.skip:focus {
+  transform: none;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+#stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+}
+
+.fiber {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+html.is-woven:not(.is-ready) nav a,
+html.is-woven:not(.is-ready) #writing {
+  opacity: 0;
+}
+
+html.is-woven nav {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+html.is-woven nav a {
+  position: absolute;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+html.is-woven nav a span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+html.is-woven nav a .knot {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+html.is-woven nav a:focus,
+html.is-woven nav a:focus-visible {
+  outline: none;
+}
+
+html.is-woven nav a:hover .knot,
+html.is-woven nav a:focus-visible .knot,
+html.is-woven nav a:active .knot {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+html.is-woven nav a[aria-current="page"] .name {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 2px;
+}
+
+html.is-woven #writing {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+}
+
+html.is-woven #writing h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+  line-height: 1.15;
+}
+
+html.is-woven #writing h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 1.3;
+}
+
+html.is-woven #writing p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+html.is-woven #writing section { display: none; }
+html.is-woven #writing section.is-current { display: block; }
+
+html:not(.is-woven) #art,
+html:not(.is-woven) .fiber { display: none; }
+
+html:not(.is-woven) nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  padding: 1.1rem 1.25rem 0.25rem;
+}
+
+html:not(.is-woven) nav a {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.22em;
+}
+
+html:not(.is-woven) #writing {
+  padding: 0.5rem 1.25rem 3rem;
+  max-width: 38rem;
+}
+
+html:not(.is-woven) h1 {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.014em;
+}
+
+html:not(.is-woven) h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  margin: 1.6rem 0 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-woven nav a { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#writing">Skip to writing</a>
+<div id="stage">
+  <svg id="art" aria-hidden="true"></svg>
+  <svg class="fiber" aria-hidden="true">
+    <filter id="fiber" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85 0.22" numOctaves="2" stitchTiles="stitch" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.28 0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#fiber)"/>
+  </svg>
+  <!-- SITE_COPY mirrored here so the words still show with scripts off. Edit the block at the top. -->
+  <nav id="nav" aria-label="Pages">
+    <a href="#index">[Copy: Index]</a>
+    <a href="#north-room">[Copy: North Room]</a>
+    <a href="#signal">[Copy: Signal]</a>
+    <a href="#plain-table">[Copy: Plain Table]</a>
+    <a href="#studio">[Copy: Studio]</a>
+    <a href="#contact">[Copy: Contact]</a>
+  </nav>
+  <article id="writing">
+    <h1>[Copy: name]</h1>
+    <div id="pages">
+      <section id="index">
+        <h2>[Copy: Index]</h2>
+        <p>[Copy: index]</p>
+      </section>
+      <section id="north-room">
+        <h2>[Copy: North Room]</h2>
+        <p>[Copy: north room]</p>
+      </section>
+      <section id="signal">
+        <h2>[Copy: Signal]</h2>
+        <p>[Copy: signal]</p>
+      </section>
+      <section id="plain-table">
+        <h2>[Copy: Plain Table]</h2>
+        <p>[Copy: plain table]</p>
+      </section>
+      <section id="studio">
+        <h2>[Copy: Studio]</h2>
+        <p>[Copy: studio]</p>
+      </section>
+      <section id="contact">
+        <h2>[Copy: Contact]</h2>
+        <p>[Copy: contact]</p>
+      </section>
+    </div>
+  </article>
+</div>
+<script>
+(function () {
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var NARROW = 720;
+  var stage = document.getElementById("stage");
+  var art = document.getElementById("art");
+  var nav = document.getElementById("nav");
+  var writing = document.getElementById("writing");
+  var pagesRoot = document.getElementById("pages");
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
+  var sections = Array.prototype.slice.call(pagesRoot.querySelectorAll("section"));
+
+  function applyCopy() {
+    document.title = SITE_COPY.name;
+    writing.querySelector("h1").textContent = SITE_COPY.name;
+    SITE_COPY.pages.forEach(function (page) {
+      var link = nav.querySelector('a[href="#' + page.id + '"]');
+      if (link) link.textContent = page.title;
+      var section = document.getElementById(page.id);
+      if (!section) return;
+      section.querySelector("h2").textContent = page.title;
+      section.querySelector("p").textContent = page.text;
+    });
+  }
+  applyCopy();
+
+  var pages = sections.map(function (section) {
+    return {
+      id: section.id,
+      label: section.querySelector("h2").textContent,
+      el: section
+    };
+  });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!fine) document.documentElement.classList.add("coarse");
+
+  function readSeed() {
+    var q = new URLSearchParams(location.search).get("seed");
+    if (q !== null && /^-?\d+$/.test(q)) return Number(q) >>> 0;
+    if (BUILD.fixedSeed != null && /^-?\d+$/.test(String(BUILD.fixedSeed))) return Number(BUILD.fixedSeed) >>> 0;
+    var buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0];
+  }
+
+  function replayRequested() {
+    if (BUILD.replay !== "builder") return false;
+    var params = new URLSearchParams(location.search);
+    if (!params.has("replay")) return false;
+    var value = params.get("replay");
+    return value === "" || value === "1" || value === "true";
+  }
+
+  var seed = readSeed();
+  document.documentElement.dataset.seed = String(seed);
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function clamp(v, a, b) {
+    if (a > b) return (a + b) / 2;
+    return Math.max(a, Math.min(b, v));
+  }
+
+  function shuffle(list, rng) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function snap(v) { return Math.round(v); }
+
+  function measure() {
+    var canvas = document.createElement("canvas");
+    var ctx = canvas.getContext("2d");
+    ctx.font = "400 13px 'Instrument Sans', Arial, sans-serif";
+    var cache = {};
+    return function (text) {
+      if (cache[text]) return cache[text];
+      var w = ctx.measureText(text).width + 0.39 * Math.max(0, text.length - 1) + 6;
+      cache[text] = w;
+      return w;
+    };
+  }
+
+  var textWidth = measure();
+
+  function svgEl(name, attrs) {
+    var node = document.createElementNS(SVGNS, name);
+    Object.keys(attrs).forEach(function (key) {
+      node.setAttribute(key, attrs[key]);
+    });
+    return node;
+  }
+
+  function rectsOverlap(a, b, gap) {
+    gap = gap || 0;
+    return !(
+      a.x + a.w + gap <= b.x ||
+      b.x + b.w + gap <= a.x ||
+      a.y + a.h + gap <= b.y ||
+      b.y + b.h + gap <= a.y
+    );
+  }
+
+  function expand(r, pad) {
+    return { x: r.x - pad, y: r.y - pad, w: r.w + pad * 2, h: r.h + pad * 2 };
+  }
+
+  function pointInRect(x, y, r) {
+    return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  }
+
+  function pushOut(x, y, rect, W, H, margin) {
+    var nx = clamp(x, margin, W - margin);
+    var ny = clamp(y, margin, H - margin);
+    if (!pointInRect(nx, ny, rect)) return { x: nx, y: ny };
+    var candidates = [
+      { x: rect.x - 2, y: ny },
+      { x: rect.x + rect.w + 2, y: ny },
+      { x: nx, y: rect.y - 2 },
+      { x: nx, y: rect.y + rect.h + 2 },
+      { x: margin, y: margin },
+      { x: W - margin, y: margin },
+      { x: margin, y: H - margin },
+      { x: W - margin, y: H - margin }
+    ];
+    var best = null;
+    var bestD = Infinity;
+    for (var i = 0; i < candidates.length; i++) {
+      var c = {
+        x: clamp(candidates[i].x, margin, W - margin),
+        y: clamp(candidates[i].y, margin, H - margin)
+      };
+      if (pointInRect(c.x, c.y, rect)) continue;
+      var d = Math.hypot(c.x - x, c.y - y);
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    return best || { x: nx, y: ny };
+  }
+
+  function segHitsRect(a, b, rect) {
+    var minX = Math.min(a.x, b.x);
+    var maxX = Math.max(a.x, b.x);
+    var minY = Math.min(a.y, b.y);
+    var maxY = Math.max(a.y, b.y);
+    if (maxX < rect.x || minX > rect.x + rect.w || maxY < rect.y || minY > rect.y + rect.h) return false;
+    return true;
+  }
+
+  function distToSeg(px, py, a, b) {
+    if (Math.abs(a.x - b.x) <= 1) {
+      var y1 = Math.min(a.y, b.y);
+      var y2 = Math.max(a.y, b.y);
+      if (py >= y1 && py <= y2) return Math.abs(px - a.x);
+      var yy = py < y1 ? y1 : y2;
+      return Math.hypot(px - a.x, py - yy);
+    }
+    var x1 = Math.min(a.x, b.x);
+    var x2 = Math.max(a.x, b.x);
+    if (px >= x1 && px <= x2) return Math.abs(py - a.y);
+    var xx = px < x1 ? x1 : x2;
+    return Math.hypot(py - a.y, px - xx);
+  }
+
+  function orthogonalize(pts) {
+    if (!pts.length) return pts;
+    var out = [{ x: snap(pts[0].x), y: snap(pts[0].y) }];
+    for (var i = 1; i < pts.length; i++) {
+      var prev = out[out.length - 1];
+      var p = { x: snap(pts[i].x), y: snap(pts[i].y) };
+      if (Math.abs(prev.x - p.x) <= 1 && Math.abs(prev.y - p.y) <= 1) continue;
+      if (Math.abs(prev.x - p.x) > 1 && Math.abs(prev.y - p.y) > 1) {
+        out.push({ x: p.x, y: prev.y });
+      }
+      out.push(p);
+    }
+    return out;
+  }
+
+  function routeLength(pts) {
+    var n = 0;
+    for (var i = 1; i < pts.length; i++) n += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
+    return n;
+  }
+
+  function longestSeg(pts) {
+    var n = 0;
+    for (var i = 1; i < pts.length; i++) n = Math.max(n, Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    return n;
+  }
+
+  function hitsForbidden(pts, forbid, nodes, endpoints, stroke) {
+    var i, j;
+    for (i = 1; i < pts.length; i++) {
+      for (j = 0; j < forbid.length; j++) {
+        if (segHitsRect(pts[i - 1], pts[i], forbid[j])) return "pocket";
+      }
+    }
+    var limit = stroke * 1.05 + 14;
+    for (i = 1; i < pts.length; i++) {
+      for (j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        var end = false;
+        for (var k = 0; k < endpoints.length; k++) {
+          if (endpoints[k].id === node.id) end = true;
+          if (Math.abs(endpoints[k].x - node.x) <= 2 && Math.abs(endpoints[k].y - node.y) <= 2) end = true;
+        }
+        if (end) continue;
+        if (distToSeg(node.x, node.y, pts[i - 1], pts[i]) < limit) return "node";
+      }
+    }
+    return "";
+  }
+
+  function meander(a, b, rng, W, H) {
+    var pts = [{ x: a.x, y: a.y }];
+    var x = a.x;
+    var y = a.y;
+    var horizontal = rng() < 0.5;
+    var steps = 2 + Math.floor(rng() * 2);
+    for (var i = 0; i < steps; i++) {
+      var last = i === steps - 1;
+      if (horizontal) {
+        var nx;
+        if (last) nx = b.x;
+        else nx = clamp(x + (b.x - x) * (0.3 + rng() * 0.45) + (rng() - 0.5) * Math.min(160, W * 0.12), 8, W - 8);
+        x = nx;
+        pts.push({ x: x, y: y });
+      } else {
+        var ny;
+        if (last) ny = b.y;
+        else ny = clamp(y + (b.y - y) * (0.3 + rng() * 0.45) + (rng() - 0.5) * Math.min(140, H * 0.12), 8, H - 8);
+        y = ny;
+        pts.push({ x: x, y: y });
+      }
+      horizontal = !horizontal;
+    }
+    if (pts[pts.length - 1].x !== b.x || pts[pts.length - 1].y !== b.y) pts.push({ x: b.x, y: b.y });
+    return orthogonalize(pts);
+  }
+
+  function viaEdge(a, b, edge, W, H) {
+    if (edge === "left") return orthogonalize([a, { x: 0, y: a.y }, { x: 0, y: b.y }, b]);
+    if (edge === "right") return orthogonalize([a, { x: W, y: a.y }, { x: W, y: b.y }, b]);
+    if (edge === "top") return orthogonalize([a, { x: a.x, y: 0 }, { x: b.x, y: 0 }, b]);
+    return orthogonalize([a, { x: a.x, y: H }, { x: b.x, y: H }, b]);
+  }
+
+  function around(a, b, pocket, W, H, stroke) {
+    var pad = stroke * 0.5 + 26;
+    var top = pocket.y - pad;
+    var bot = pocket.y + pocket.h + pad;
+    var left = pocket.x - pad;
+    var right = pocket.x + pocket.w + pad;
+    var options = [];
+    if (top > 10) options.push(orthogonalize([a, { x: a.x, y: top }, { x: b.x, y: top }, b]));
+    if (bot < H - 10) options.push(orthogonalize([a, { x: a.x, y: bot }, { x: b.x, y: bot }, b]));
+    if (left > 10) options.push(orthogonalize([a, { x: left, y: a.y }, { x: left, y: b.y }, b]));
+    if (right < W - 10) options.push(orthogonalize([a, { x: right, y: a.y }, { x: right, y: b.y }, b]));
+    options.sort(function (p, q) { return routeLength(p) - routeLength(q); });
+    return options[0] || orthogonalize([a, b]);
+  }
+
+  function crossesSelf(pts) {
+    var i, j;
+    for (i = 1; i < pts.length; i++) {
+      for (j = i + 2; j < pts.length; j++) {
+        var a = pts[i - 1];
+        var b = pts[i];
+        var c = pts[j - 1];
+        var d = pts[j];
+        if (Math.abs(b.x - c.x) <= 1 && Math.abs(b.y - c.y) <= 1) continue;
+        var bounds = {
+          x: Math.min(c.x, d.x) - 1,
+          y: Math.min(c.y, d.y) - 1,
+          w: Math.abs(d.x - c.x) + 2,
+          h: Math.abs(d.y - c.y) + 2
+        };
+        if (segHitsRect(a, b, bounds)) return true;
+      }
+    }
+    return false;
+  }
+
+  function elbow(a, b, t, horizontalFirst) {
+    if (horizontalFirst) {
+      var x = snap(a.x + (b.x - a.x) * t);
+      return orthogonalize([a, { x: x, y: a.y }, { x: x, y: b.y }, b]);
+    }
+    var y = snap(a.y + (b.y - a.y) * t);
+    return orthogonalize([a, { x: a.x, y: y }, { x: b.x, y: y }, b]);
+  }
+
+  function chooseRoute(a, b, rng, W, H, pocket, nodes, stroke) {
+    var pad = stroke * 0.5 + 22;
+    var forbid = [expand(pocket, pad)];
+    var candidates = [];
+    var i;
+    for (i = 0; i < 8; i++) candidates.push(meander(a, b, rng, W, H));
+    [0.34, 0.62].forEach(function (t) {
+      candidates.push(elbow(a, b, t, true));
+      candidates.push(elbow(a, b, t, false));
+    });
+    ["left", "right", "top", "bottom"].forEach(function (edge) {
+      candidates.push(viaEdge(a, b, edge, W, H));
+    });
+    candidates.push(around(a, b, pocket, W, H, stroke));
+
+    var scored = candidates.map(function (pts) {
+      var hit = hitsForbidden(pts, forbid, nodes, [a, b], stroke);
+      var len = routeLength(pts);
+      var corners = Math.max(0, pts.length - 2);
+      var long = longestSeg(pts);
+      var score = len + Math.max(0, corners - 3) * 90;
+      if (long < 110) score += 380;
+      if (hit === "pocket") score += 1e9;
+      if (hit === "node") score += 1e8;
+      if (crossesSelf(pts)) score += 1e9;
+      return { pts: pts, score: score, hit: hit };
+    });
+
+    var valid = scored.filter(function (c) { return c.score < 1e7; });
+    valid.sort(function (p, q) { return p.score - q.score; });
+    if (!valid.length) {
+      var fallback = around(a, b, pocket, W, H, stroke);
+      return { pts: fallback, off: false };
+    }
+    var best = valid[0].score;
+    var pool = valid.filter(function (c) { return c.score < best * 1.12 + 60; }).slice(0, 3);
+    var pick = pool[Math.floor(rng() * pool.length)];
+    return { pts: pick.pts, off: false };
+  }
+
+  function forceBleed(routes, rng, W, H, pocket, nodes, stroke) {
+    if (!routes.length) return;
+    var idx = 0;
+    var best = -1;
+    routes.forEach(function (pts, i) {
+      var len = routeLength(pts);
+      if (len > best) { best = len; idx = i; }
+    });
+    var pts = routes[idx];
+    var a = pts[0];
+    var b = pts[pts.length - 1];
+    var pad = stroke * 0.5 + 22;
+    var forbid = [expand(pocket, pad)];
+    var edges = shuffle(["left", "right", "top", "bottom"], rng);
+    for (var i = 0; i < edges.length; i++) {
+      var alt = viaEdge(a, b, edges[i], W, H);
+      if (!hitsForbidden(alt, forbid, nodes, [a, b], stroke) && !crossesSelf(alt)) {
+        routes[idx] = alt;
+        return;
+      }
+    }
+  }
+
+  function loopR(stroke) { return stroke * 0.92; }
+
+  function visualRadius(node, stroke) {
+    if (node.terminal === "loop") return loopR(stroke) + stroke * 0.5;
+    if (node.terminal === "keyhole") return stroke * 1.55;
+    if (node.terminal === "pentagon") return stroke * 1.5;
+    return stroke * 0.72;
+  }
+
+  function closestOnRoutes(routes, node) {
+    var best = { dist: Infinity, x: node.x, y: node.y };
+    routes.forEach(function (pts) {
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1];
+        var b = pts[i];
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var len2 = dx * dx + dy * dy || 1;
+        var t = Math.max(0, Math.min(1, ((node.x - a.x) * dx + (node.y - a.y) * dy) / len2));
+        var x = a.x + dx * t;
+        var y = a.y + dy * t;
+        var dist = Math.hypot(node.x - x, node.y - y);
+        if (dist < best.dist) best = { dist: dist, x: x, y: y };
+      }
+    });
+    return best;
+  }
+
+  function attachStations(routes, nodes, pocket) {
+    nodes.forEach(function (node) {
+      var near = closestOnRoutes(routes, node);
+      if (near.dist <= 8) return;
+      var from = { x: near.x, y: near.y };
+      var elbowA = orthogonalize([from, { x: node.x, y: from.y }, { x: node.x, y: node.y }]);
+      var elbowB = orthogonalize([from, { x: from.x, y: node.y }, { x: node.x, y: node.y }]);
+      function hits(pts) {
+        var guard = expand(pocket, 8);
+        for (var i = 1; i < pts.length; i++) {
+          if (segHitsRect(pts[i - 1], pts[i], guard)) return true;
+        }
+        return false;
+      }
+      routes.push(hits(elbowA) && !hits(elbowB) ? elbowB : elbowA);
+    });
+  }
+
+  function assignTerminals(nodes, routes, rng) {
+    var degree = {};
+    nodes.forEach(function (n) { degree[n.id] = 0; });
+    routes.forEach(function (pts) {
+      [pts[0], pts[pts.length - 1]].forEach(function (pt) {
+        nodes.forEach(function (n) {
+          if (Math.abs(n.x - pt.x) <= 2 && Math.abs(n.y - pt.y) <= 2) degree[n.id] += 1;
+        });
+      });
+    });
+    var leaves = nodes.filter(function (n) { return degree[n.id] <= 1; });
+    var junctions = nodes.filter(function (n) { return degree[n.id] > 1; });
+    var leafBag = shuffle(["loop", "keyhole", "pentagon", "knob"], rng);
+    leaves.forEach(function (n, i) { n.terminal = leafBag[i % leafBag.length]; });
+    var jointBag = shuffle(["knob", "knob", "keyhole", "pentagon", "knob"], rng);
+    junctions.forEach(function (n, i) { n.terminal = jointBag[i % jointBag.length]; });
+    var have = {};
+    nodes.forEach(function (n) { have[n.terminal] = true; });
+    ["knob", "loop", "keyhole", "pentagon"].forEach(function (need) {
+      if (have[need]) return;
+      var host = need === "loop" ? (leaves[0] || nodes[0]) : (junctions[0] || nodes[0]);
+      host.terminal = need;
+      have[need] = true;
+    });
+    nodes.forEach(function (n) { n.degree = degree[n.id]; });
+  }
+
+  function incidentAxes(node, routes) {
+    var horiz = false;
+    var vert = false;
+    routes.forEach(function (pts) {
+      if (Math.abs(pts[0].x - node.x) <= 2 && Math.abs(pts[0].y - node.y) <= 2 && pts.length > 1) {
+        if (Math.abs(pts[1].y - pts[0].y) <= 1) horiz = true;
+        if (Math.abs(pts[1].x - pts[0].x) <= 1) vert = true;
+      }
+      var last = pts.length - 1;
+      if (Math.abs(pts[last].x - node.x) <= 2 && Math.abs(pts[last].y - node.y) <= 2 && last > 0) {
+        if (Math.abs(pts[last].y - pts[last - 1].y) <= 1) horiz = true;
+        if (Math.abs(pts[last].x - pts[last - 1].x) <= 1) vert = true;
+      }
+    });
+    return { horiz: horiz, vert: vert };
+  }
+
+  var LABEL_MARGIN = 12;
+
+  function yarnPad(stroke) {
+    return stroke * 0.5 + 8 + LABEL_MARGIN;
+  }
+
+  function labelBox(node, dir, stroke, gap) {
+    var tw = Math.ceil(textWidth(node.label));
+    var th = 20;
+    if (gap == null) gap = 16;
+    var reach = Math.max(22, visualRadius(node, stroke));
+    if (dir === "e") return { x: node.x + reach + gap, y: node.y - th / 2, w: tw, h: th, dir: dir };
+    if (dir === "w") return { x: node.x - reach - gap - tw, y: node.y - th / 2, w: tw, h: th, dir: dir };
+    if (dir === "n") return { x: node.x - tw / 2, y: node.y - reach - gap - th, w: tw, h: th, dir: dir };
+    return { x: node.x - tw / 2, y: node.y + reach + gap, w: tw, h: th, dir: dir };
+  }
+
+  function boxHitsRoutes(box, routes, node, stroke) {
+    var rect = expand(box, yarnPad(stroke));
+    for (var i = 0; i < routes.length; i++) {
+      var pts = routes[i];
+      for (var s = 1; s < pts.length; s++) {
+        if (segHitsRect(pts[s - 1], pts[s], rect)) return true;
+      }
+    }
+    return false;
+  }
+
+  function labelInField(box, W, H) {
+    return box.x >= 6 && box.y >= 6 && box.x + box.w <= W - 6 && box.y + box.h <= H - 6;
+  }
+
+  function hitsOtherLabels(box, nodes, self) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i] === self || !nodes[i].labelBox) continue;
+      if (rectsOverlap(box, nodes[i].labelBox, LABEL_MARGIN)) return true;
+    }
+    return false;
+  }
+
+  function hitsOtherNodes(box, nodes, self, stroke) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i] === self) continue;
+      var rr = visualRadius(nodes[i], stroke) + LABEL_MARGIN;
+      var hot = { x: nodes[i].x - rr, y: nodes[i].y - rr, w: rr * 2, h: rr * 2 };
+      if (rectsOverlap(box, hot, 0)) return true;
+    }
+    return false;
+  }
+
+  function labelClear(box, node, routes, nodes, pocket, stroke, W, H) {
+    if (!labelInField(box, W, H)) return false;
+    if (rectsOverlap(box, pocket, LABEL_MARGIN)) return false;
+    if (hitsOtherLabels(box, nodes, node)) return false;
+    if (hitsOtherNodes(box, nodes, node, stroke)) return false;
+    if (boxHitsRoutes(box, routes, node, stroke)) return false;
+    return true;
+  }
+
+  function labelCandidates(node, stroke, prefer) {
+    var dirs = [];
+    if (prefer) dirs.push(prefer);
+    ["e", "w", "n", "s"].forEach(function (d) { if (dirs.indexOf(d) === -1) dirs.push(d); });
+    var gaps = [16, 30, 48, 68, 92];
+    var shifts = [0, -18, 18, -36, 36, -56, 56];
+    var list = [];
+    dirs.forEach(function (dir) {
+      gaps.forEach(function (gap) {
+        shifts.forEach(function (shift) {
+          var box = labelBox(node, dir, stroke, gap);
+          if (dir === "n" || dir === "s") box.x += shift;
+          else box.y += shift;
+          list.push(box);
+        });
+      });
+    });
+    return list;
+  }
+
+  function jogAroundLabel(routes, box, stroke, pocket, nodes) {
+    var zone = expand(box, yarnPad(stroke));
+    var guards = [expand(pocket, 10)];
+    nodes.forEach(function (n) {
+      if (n.labelBox && n.labelBox !== box) guards.push(expand(n.labelBox, yarnPad(stroke)));
+    });
+    function blocked(pts) {
+      for (var g = 0; g < guards.length; g++) {
+        for (var i = 1; i < pts.length; i++) {
+          if (segHitsRect(pts[i - 1], pts[i], guards[g])) return true;
+        }
+      }
+      return false;
+    }
+    for (var r = 0; r < routes.length; r++) {
+      var pts = routes[r];
+      var next = [pts[0]];
+      var changed = false;
+      for (var i = 1; i < pts.length; i++) {
+        var a = next[next.length - 1];
+        var b = pts[i];
+        var vertical = Math.abs(a.x - b.x) <= 1;
+        var hits = segHitsRect(a, b, zone);
+        var endsInside = pointInRect(a.x, a.y, zone) || pointInRect(b.x, b.y, zone);
+        if (!hits || endsInside) {
+          next.push(b);
+          continue;
+        }
+        var options = [];
+        if (vertical) {
+          options.push(zone.x - 2);
+          options.push(zone.x + zone.w + 2);
+        } else {
+          options.push(zone.y - 2);
+          options.push(zone.y + zone.h + 2);
+        }
+        var routed = null;
+        for (var o = 0; o < options.length; o++) {
+          var dest = options[o];
+          var trial;
+          if (vertical) trial = [a, { x: dest, y: a.y }, { x: dest, y: b.y }, b];
+          else trial = [a, { x: a.x, y: dest }, { x: b.x, y: dest }, b];
+          trial = orthogonalize(trial);
+          if (!blocked(trial)) {
+            var still = false;
+            for (var t = 1; t < trial.length; t++) {
+              if (segHitsRect(trial[t - 1], trial[t], zone)) still = true;
+            }
+            if (!still) { routed = trial; break; }
+          }
+        }
+        if (routed) {
+          for (var k = 1; k < routed.length; k++) next.push(routed[k]);
+          changed = true;
+        } else {
+          next.push(b);
+        }
+      }
+      if (changed) routes[r] = orthogonalize(next);
+    }
+  }
+
+  function pushLabelClear(node, routes, nodes, pocket, stroke, W, H) {
+    var box = {
+      x: node.labelBox.x,
+      y: node.labelBox.y,
+      w: node.labelBox.w,
+      h: node.labelBox.h,
+      dir: node.labelBox.dir
+    };
+    for (var iter = 0; iter < 10; iter++) {
+      if (labelClear(box, node, routes, nodes, pocket, stroke, W, H)) return box;
+      var rect = expand(box, yarnPad(stroke));
+      var moved = false;
+      for (var i = 0; i < routes.length && !moved; i++) {
+        var pts = routes[i];
+        for (var s = 1; s < pts.length; s++) {
+          if (!segHitsRect(pts[s - 1], pts[s], rect)) continue;
+          var vertical = Math.abs(pts[s - 1].x - pts[s].x) <= 1;
+          if (vertical) {
+            var sx = pts[s - 1].x;
+            if (sx <= box.x + box.w / 2) box.x = sx + yarnPad(stroke);
+            else box.x = sx - yarnPad(stroke) - box.w;
+          } else {
+            var sy = pts[s - 1].y;
+            if (sy <= box.y + box.h / 2) box.y = sy + yarnPad(stroke);
+            else box.y = sy - yarnPad(stroke) - box.h;
+          }
+          moved = true;
+          break;
+        }
+      }
+      if (!moved && hitsOtherLabels(box, nodes, node)) {
+        box.y += LABEL_MARGIN + 4;
+        moved = true;
+      }
+      if (!moved) break;
+      box.x = clamp(box.x, 6, W - box.w - 6);
+      box.y = clamp(box.y, 6, H - box.h - 6);
+    }
+    return box;
+  }
+
+  function placeLabels(nodes, routes, pocket, W, H, stroke, prefer) {
+    nodes.forEach(function (node) { node.labelBox = null; });
+    nodes.forEach(function (node) {
+      var options = labelCandidates(node, stroke, prefer);
+      var chosen = null;
+      for (var i = 0; i < options.length; i++) {
+        if (labelClear(options[i], node, routes, nodes, pocket, stroke, W, H)) {
+          chosen = options[i];
+          break;
+        }
+      }
+      if (!chosen) {
+        chosen = labelBox(node, prefer || "e", stroke, 16);
+        chosen.x = clamp(chosen.x, 6, W - chosen.w - 6);
+        chosen.y = clamp(chosen.y, 6, H - chosen.h - 6);
+      }
+      node.labelBox = chosen;
+    });
+    for (var pass = 0; pass < 4; pass++) {
+      var pending = false;
+      nodes.forEach(function (node) {
+        if (boxHitsRoutes(node.labelBox, routes, node, stroke)) pending = true;
+      });
+      if (!pending) break;
+      nodes.forEach(function (node) {
+        if (boxHitsRoutes(node.labelBox, routes, node, stroke)) {
+          jogAroundLabel(routes, node.labelBox, stroke, pocket, nodes);
+        }
+      });
+      nodes.forEach(function (node) {
+        if (!labelClear(node.labelBox, node, routes, nodes, pocket, stroke, W, H)) {
+          node.labelBox = pushLabelClear(node, routes, nodes, pocket, stroke, W, H);
+        }
+      });
+    }
+  }
+
+  function hotBox(node, stroke) {
+    var r = Math.max(22, visualRadius(node, stroke));
+    return { x: node.x - r, y: node.y - r, w: r * 2, h: r * 2 };
+  }
+
+  function union(a, b) {
+    var x = Math.min(a.x, b.x);
+    var y = Math.min(a.y, b.y);
+    return {
+      x: x,
+      y: y,
+      w: Math.max(a.x + a.w, b.x + b.w) - x,
+      h: Math.max(a.y + a.h, b.y + b.h) - y
+    };
+  }
+
+  function circleOk(cx, cy, r, forbidden, W, H) {
+    if (W < NARROW) {
+      if (cx < r + 8 || cy < r + 8 || cx > W - r - 8 || cy > H - r - 18) return false;
+    } else if (cx < -r * 0.25 || cy < -r * 0.25 || cx > W + r * 0.25 || cy > H + r * 0.25) return false;
+    var box = { x: cx - r, y: cy - r, w: r * 2, h: r * 2 };
+    for (var i = 0; i < forbidden.length; i++) {
+      if (rectsOverlap(box, forbidden[i], 8)) return false;
+    }
+    var ix = Math.max(0, Math.min(cx + r, W) - Math.max(cx - r, 0));
+    var iy = Math.max(0, Math.min(cy + r, H) - Math.max(cy - r, 0));
+    if (ix * iy < r * r * 1.4) return false;
+    return true;
+  }
+
+  function rectOk(box, forbidden, W, H) {
+    if (W < NARROW) {
+      if (box.x < 8 || box.y < 8 || box.x + box.w > W - 8 || box.y + box.h > H - 18) return false;
+    } else {
+      var ix = Math.max(0, Math.min(box.x + box.w, W) - Math.max(box.x, 0));
+      var iy = Math.max(0, Math.min(box.y + box.h, H) - Math.max(box.y, 0));
+      if (ix * iy < box.w * box.h * 0.62) return false;
+    }
+    for (var i = 0; i < forbidden.length; i++) {
+      if (rectsOverlap(box, forbidden[i], 10)) return false;
+    }
+    return true;
+  }
+
+  function placeShapes(W, H, pocket, nodes, rng, stroke, routes) {
+    var forbidden = [expand(pocket, 12)];
+    nodes.forEach(function (n) {
+      forbidden.push(expand(n.labelBox, LABEL_MARGIN));
+      forbidden.push(expand(hotBox(n, stroke), 4));
+    });
+    var shapes = [];
+
+    function remember(shape) {
+      shapes.push(shape);
+      forbidden.push(expand(shape.bounds, 8));
+    }
+
+    var disc = null;
+    var t;
+    for (t = 0; t < 80 && !disc; t++) {
+      var r = (W < NARROW ? 34 : 52) + rng() * (W < NARROW ? 16 : 34);
+      var cx = rng() * (W + r * 0.4) - r * 0.2;
+      var cy = rng() * (H + r * 0.3) - r * 0.15;
+      if (rng() < 0.28) {
+        if (rng() < 0.5) cx = rng() < 0.5 ? r * 0.45 : W - r * 0.45;
+        else cy = rng() < 0.5 ? r * 0.45 : H - r * 0.45;
+      }
+      if (circleOk(cx, cy, r, forbidden, W, H)) disc = { kind: "disc", cx: cx, cy: cy, r: r, color: "red", bounds: { x: cx - r, y: cy - r, w: r * 2, h: r * 2 } };
+    }
+    if (!disc) {
+      var fr = W < NARROW ? 36 : 48;
+      disc = { kind: "disc", cx: W * 0.5, cy: 8, r: fr, color: "red", bounds: { x: W * 0.5 - fr, y: 8 - fr, w: fr * 2, h: fr * 2 } };
+    }
+    remember(disc);
+
+    function tryBar(color, minW, maxW, minH, maxH, tries) {
+      for (var i = 0; i < tries; i++) {
+        var w = minW + rng() * (maxW - minW);
+        var h = minH + rng() * (maxH - minH);
+        var x = rng() * (W - w * 0.3) - w * 0.15;
+        var y = rng() * (H - h * 0.3) - h * 0.1;
+        var box = { x: x, y: y, w: w, h: h };
+        if (rectOk(box, forbidden, W, H)) return { kind: "bar", x: x, y: y, w: w, h: h, color: color, bounds: box };
+      }
+      return null;
+    }
+
+    function tryL(color) {
+      for (var i = 0; i < 40; i++) {
+        var w = (W < NARROW ? 70 : 90) + rng() * (W < NARROW ? 40 : 80);
+        var h = (W < NARROW ? 70 : 100) + rng() * (W < NARROW ? 36 : 70);
+        var thick = (W < NARROW ? 22 : 28) + rng() * 10;
+        var x = rng() * (W - w);
+        var y = rng() * (H - h);
+        var box = { x: x, y: y, w: w, h: h };
+        if (!rectOk(box, forbidden, W, H)) continue;
+        var ori = Math.floor(rng() * 4);
+        return { kind: "l", x: x, y: y, w: w, h: h, t: thick, ori: ori, color: color, bounds: box };
+      }
+      return null;
+    }
+
+    var narrow = W < NARROW;
+    var green = tryBar("green", narrow ? 52 : 64, narrow ? 86 : 108, narrow ? 24 : 30, narrow ? 40 : 48, 50);
+    if (!green) green = tryBar("green", 46, 70, 20, 32, 40);
+    if (green) remember(green);
+
+    var blueKind = rng() < 0.55 ? "bar" : "l";
+    var blue = blueKind === "l"
+      ? tryL("blue")
+      : tryBar("blue", narrow ? 26 : 34, narrow ? 48 : 58, narrow ? 78 : 110, narrow ? 130 : 190, 50);
+    if (!blue) blue = tryBar("blue", narrow ? 28 : 36, narrow ? 46 : 54, narrow ? 70 : 90, narrow ? 120 : 160, 40);
+    if (blue) remember(blue);
+
+    var ochreKind = rng() < 0.5 ? "bar" : "l";
+    var ochre = ochreKind === "l"
+      ? tryL("ochre")
+      : tryBar("ochre", narrow ? 70 : 90, narrow ? 120 : 170, narrow ? 26 : 32, narrow ? 46 : 64, 50);
+    if (!ochre) ochre = tryBar("ochre", narrow ? 64 : 80, narrow ? 110 : 140, narrow ? 24 : 30, narrow ? 40 : 52, 30);
+    if (ochre) remember(ochre);
+
+    if (rng() < 0.75) {
+      var extraColor = ["red", "blue", "ochre"][Math.floor(rng() * 3)];
+      var tall = rng() < 0.5;
+      var extra = tall
+        ? tryBar(extraColor, narrow ? 22 : 28, narrow ? 40 : 48, narrow ? 60 : 80, narrow ? 110 : 150, 30)
+        : tryBar(extraColor, narrow ? 54 : 70, narrow ? 100 : 140, narrow ? 22 : 26, narrow ? 36 : 46, 30);
+      if (extra) remember(extra);
+    }
+
+    var area = 0;
+    shapes.forEach(function (s) { area += s.bounds.w * s.bounds.h; });
+    var cap = W * H * 0.22;
+    if (area > cap) {
+      shapes.forEach(function (s) {
+        if (s.kind === "disc" || s.color === "green") return;
+        var scale = Math.sqrt(cap / area);
+        if (scale < 1) {
+          var cx = s.bounds.x + s.bounds.w / 2;
+          var cy = s.bounds.y + s.bounds.h / 2;
+          s.bounds.w *= scale;
+          s.bounds.h *= scale;
+          s.bounds.x = cx - s.bounds.w / 2;
+          s.bounds.y = cy - s.bounds.h / 2;
+          if (s.kind === "bar" || s.kind === "l") {
+            s.w = s.bounds.w;
+            s.h = s.bounds.h;
+            s.x = s.bounds.x;
+            s.y = s.bounds.y;
+          }
+          if (s.kind === "disc") {
+            s.r *= scale;
+            s.cx = cx;
+            s.cy = cy;
+          }
+        }
+      });
+    }
+
+    shapes.forEach(function (shape) {
+      function hitsLabel() {
+        for (var n = 0; n < nodes.length; n++) {
+          if (rectsOverlap(shape.bounds, nodes[n].labelBox, LABEL_MARGIN)) return true;
+        }
+        return false;
+      }
+      if (!hitsLabel()) return;
+      var hops = [16, 32, 52, 76, 104];
+      var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      var saved = { x: shape.bounds.x, y: shape.bounds.y };
+      var found = false;
+      for (var h = 0; h < hops.length && !found; h++) {
+        for (var d = 0; d < dirs.length && !found; d++) {
+          var dx = dirs[d][0] * hops[h];
+          var dy = dirs[d][1] * hops[h];
+          shape.bounds.x = saved.x + dx;
+          shape.bounds.y = saved.y + dy;
+          if (shape.kind === "disc") { shape.cx = shape.bounds.x + shape.r; shape.cy = shape.bounds.y + shape.r; }
+          else { shape.x = shape.bounds.x; shape.y = shape.bounds.y; }
+          var onCloth = shape.bounds.x < W - 8 && shape.bounds.y < H - 8 && shape.bounds.x + shape.bounds.w > 8 && shape.bounds.y + shape.bounds.h > 8;
+          if (onCloth && !hitsLabel() && !rectsOverlap(shape.bounds, pocket, LABEL_MARGIN)) found = true;
+        }
+      }
+      if (!found) {
+        shape.bounds.x = saved.x;
+        shape.bounds.y = saved.y;
+        if (shape.kind === "disc") { shape.cx = saved.x + shape.r; shape.cy = saved.y + shape.r; }
+        else { shape.x = saved.x; shape.y = saved.y; }
+      }
+    });
+
+    void routes;
+    return shapes;
+  }
+
+  function separate(nodes, minDist, pocket, W, H, margin) {
+    var guard = expand(pocket, 28);
+    for (var iter = 0; iter < 28; iter++) {
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var dx = nodes[j].x - nodes[i].x;
+          var dy = nodes[j].y - nodes[i].y;
+          var d = Math.hypot(dx, dy) || 0.01;
+          if (d < minDist) {
+            var push = (minDist - d) / 2;
+            dx /= d;
+            dy /= d;
+            nodes[i].x -= dx * push;
+            nodes[i].y -= dy * push;
+            nodes[j].x += dx * push;
+            nodes[j].y += dy * push;
+          }
+        }
+        var p = pushOut(nodes[i].x, nodes[i].y, guard, W, H, margin);
+        nodes[i].x = snap(p.x);
+        nodes[i].y = snap(p.y);
+      }
+    }
+  }
+
+  function placePocketWide(W, H, rng) {
+    var w = clamp(W * 0.32, 300, 440);
+    var h = clamp(H * 0.3, 200, 268);
+    var presets = [
+      { x: 40, y: H - h - 40 },
+      { x: W - w - 40, y: 36 },
+      { x: 40, y: 36 },
+      { x: W - w - 48, y: H - h - 44 }
+    ];
+    var p = presets[Math.floor(rng() * presets.length)];
+    p.w = w;
+    p.h = h;
+    p.x = clamp(p.x + (rng() - 0.5) * 20, 28, W - w - 28);
+    p.y = clamp(p.y + (rng() - 0.5) * 16, 24, H - h - 24);
+    return p;
+  }
+
+  function layoutWide(W, H, rng) {
+    var stroke = clamp(W * 0.019, 22, 30);
+    var margin = 72;
+    var pocket = placePocketWide(W, H, rng);
+    var guard = expand(pocket, 36);
+    var slots = [];
+    var cols = 3;
+    var rows = 3;
+    var c, r;
+    for (r = 0; r < rows; r++) {
+      for (c = 0; c < cols; c++) slots.push({ c: c, r: r });
+    }
+    slots = shuffle(slots, rng).slice(0, pages.length);
+    var cw = (W - margin * 2) / cols;
+    var ch = (H - margin * 2) / rows;
+    var nodes = pages.map(function (page, i) {
+      var slot = slots[i];
+      var x = margin + (slot.c + 0.5) * cw + (rng() - 0.5) * cw * 0.85;
+      var y = margin + (slot.r + 0.5) * ch + (rng() - 0.5) * ch * 0.85;
+      var p = pushOut(x, y, guard, W, H, margin);
+      return { id: page.id, label: page.label, el: page.el, x: snap(p.x), y: snap(p.y) };
+    });
+    separate(nodes, Math.max(132, Math.min(170, W * 0.11)), pocket, W, H, margin);
+
+    var ang = rng() * Math.PI * 2;
+    var visit = nodes.slice().sort(function (a, b) {
+      return (a.x * Math.cos(ang) + a.y * Math.sin(ang)) - (b.x * Math.cos(ang) + b.y * Math.sin(ang));
+    });
+    var spurAt = clamp(Math.floor(visit.length / 2), 1, visit.length - 2);
+    var spurNode = visit.splice(spurAt, 1)[0];
+    var routes = [];
+    for (var i = 0; i < visit.length - 1; i++) {
+      routes.push(chooseRoute(visit[i], visit[i + 1], rng, W, H, pocket, nodes, stroke).pts);
+    }
+    var host = visit[0];
+    var best = Infinity;
+    visit.forEach(function (v) {
+      var d = Math.hypot(v.x - spurNode.x, v.y - spurNode.y);
+      if (d < best) { best = d; host = v; }
+    });
+    routes.push(chooseRoute(host, spurNode, rng, W, H, pocket, nodes, stroke).pts);
+    forceBleed(routes, rng, W, H, pocket, nodes, stroke);
+    attachStations(routes, nodes, pocket);
+    assignTerminals(nodes, routes, rng);
+    placeLabels(nodes, routes, pocket, W, H, stroke, null);
+    var shapes = placeShapes(W, H, pocket, nodes, rng, stroke, routes);
+    return { nodes: nodes, routes: routes, pocket: pocket, shapes: shapes, stroke: stroke, W: W, H: H, mode: "wide" };
+  }
+
+  function layoutNarrow(W, viewH, rng) {
+    var stroke = 18;
+    var gutterRight = rng() < 0.5;
+    var gutterW = W < 380 ? 86 : 104;
+    var gutterPad = 16;
+    var gutterX0 = gutterRight ? W - gutterPad - gutterW : gutterPad;
+    var cx = gutterX0 + gutterW / 2;
+    var order = shuffle(pages, rng).map(function (page) {
+      return { id: page.id, label: page.label, el: page.el };
+    });
+    var topCount = rng() < 0.5 ? 1 : 2;
+    var topPad = 28;
+    var botPad = 28;
+    var pocketH = 196;
+    var slot = 96;
+    var room = viewH - topPad - botPad;
+    if (pocketH + slot * order.length > room) {
+      var scale = room / (pocketH + slot * order.length);
+      pocketH *= scale;
+      slot = (room - pocketH) / order.length;
+    } else {
+      var spare = room - pocketH - slot * order.length;
+      slot += spare / order.length;
+    }
+    var fieldH = viewH;
+
+    var laneA = gutterRight ? W - 46 : 46;
+    var laneB = gutterRight ? W - 132 : 132;
+    var laneC = gutterRight ? W - 82 : 82;
+    var lanes = shuffle([laneA, laneB, laneC, laneA, laneC, laneB], rng);
+    var nodes = [];
+    var y = topPad + slot * 0.45;
+    for (var i = 0; i < order.length; i++) {
+      if (i === topCount) y += pocketH;
+      var x = lanes[i] + (rng() - 0.5) * 8;
+      order[i].x = snap(clamp(x, 36, W - 36));
+      order[i].y = snap(y);
+      nodes.push(order[i]);
+      y += slot;
+    }
+    var above = nodes[topCount - 1];
+    var below = nodes[topCount];
+    var pocket = {
+      x: gutterRight ? 16 : gutterX0 + gutterW + 8,
+      y: above.y + 56,
+      w: gutterRight ? gutterX0 - 28 : W - (gutterX0 + gutterW + 8) - 14,
+      h: Math.max(150, below.y - above.y - 88)
+    };
+
+    var sorted = nodes.slice().sort(function (a, b) { return a.y - b.y; });
+    var routes = [];
+    for (var s = 0; s < sorted.length - 1; s++) {
+      var a = sorted[s];
+      var b = sorted[s + 1];
+      var mid = snap((a.y + b.y) / 2);
+      var corridor = snap(cx);
+      if (Math.abs(a.x - b.x) < 2) routes.push(orthogonalize([a, b]));
+      else if (rectsOverlap({ x: Math.min(a.x, b.x), y: mid - stroke, w: Math.abs(a.x - b.x), h: stroke * 2 }, pocket, 8)) {
+        routes.push(orthogonalize([a, { x: corridor, y: a.y }, { x: corridor, y: b.y }, b]));
+      } else {
+        routes.push(orthogonalize([a, { x: a.x, y: mid }, { x: b.x, y: mid }, b]));
+      }
+    }
+    routes.push(orthogonalize([{ x: sorted[0].x, y: 0 }, sorted[0]]));
+
+    attachStations(routes, nodes, pocket);
+    assignTerminals(nodes, routes, rng);
+    placeLabels(nodes, routes, pocket, W, fieldH, stroke, gutterRight ? "w" : "e");
+    var shapes = placeShapes(W, fieldH, pocket, nodes, rng, stroke, routes);
+    return { nodes: nodes, routes: routes, pocket: pocket, shapes: shapes, stroke: stroke, W: W, H: fieldH, mode: "narrow" };
+  }
+
+  function shorten(pts, which, amount) {
+    var out = pts.map(function (p) { return { x: p.x, y: p.y }; });
+    if (out.length < 2 || amount <= 0) return out;
+    if (which === "end") {
+      var a = out[out.length - 2];
+      var b = out[out.length - 1];
+      var len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      var t = Math.max(0.08, (len - amount) / len);
+      out[out.length - 1] = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    } else {
+      var a0 = out[0];
+      var b0 = out[1];
+      var len0 = Math.hypot(b0.x - a0.x, b0.y - a0.y) || 1;
+      var t0 = Math.min(0.92, amount / len0);
+      out[0] = { x: a0.x + (b0.x - a0.x) * t0, y: a0.y + (b0.y - a0.y) * t0 };
+    }
+    return out;
+  }
+
+  function nodeAt(pt, nodes) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (Math.abs(nodes[i].x - pt.x) <= 2 && Math.abs(nodes[i].y - pt.y) <= 2) return nodes[i];
+    }
+    return null;
+  }
+
+  function trimRoute(pts, nodes, stroke) {
+    var out = pts.map(function (p) { return { x: p.x, y: p.y }; });
+    var start = nodeAt(out[0], nodes);
+    var end = nodeAt(out[out.length - 1], nodes);
+    if (start && start.terminal === "loop") out = shorten(out, "start", loopR(stroke) - 3);
+    if (end && end.terminal === "loop") out = shorten(out, "end", loopR(stroke) - 3);
+    return out;
+  }
+
+  function pathD(pts) {
+    return pts.map(function (p, i) {
+      return (i ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+    }).join("");
+  }
+
+  function arrivalVector(node, routes) {
+    var vx = 0;
+    var vy = 1;
+    routes.forEach(function (pts) {
+      var last = pts.length - 1;
+      if (Math.abs(pts[last].x - node.x) <= 2 && Math.abs(pts[last].y - node.y) <= 2 && last > 0) {
+        vx = pts[last].x - pts[last - 1].x;
+        vy = pts[last].y - pts[last - 1].y;
+      } else if (Math.abs(pts[0].x - node.x) <= 2 && Math.abs(pts[0].y - node.y) <= 2 && pts.length > 1) {
+        vx = pts[0].x - pts[1].x;
+        vy = pts[0].y - pts[1].y;
+      }
+    });
+    if (Math.abs(vx) > Math.abs(vy)) return { x: vx < 0 ? -1 : 1, y: 0 };
+    return { x: 0, y: vy < 0 ? -1 : 1 };
+  }
+
+  function pentagon(node, stroke, rng) {
+    var radius = stroke * 1.35;
+    var rot = -Math.PI / 2 + (rng() - 0.5) * 0.5;
+    var pts = [];
+    for (var i = 0; i < 5; i++) {
+      var a = rot + i * Math.PI * 2 / 5;
+      var rr = radius * (0.8 + rng() * 0.32);
+      pts.push((node.x + Math.cos(a) * rr).toFixed(1) + "," + (node.y + Math.sin(a) * rr).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+
+  function lPath(s) {
+    var x = s.x, y = s.y, w = s.w, h = s.h, t = Math.min(s.t, Math.min(w, h) * 0.46);
+    if (s.ori === 1) return "M" + (x + w) + " " + y + "H" + (x + w - t) + "V" + (y + h - t) + "H" + x + "V" + (y + h) + "H" + (x + w) + "Z";
+    if (s.ori === 2) return "M" + x + " " + (y + h) + "H" + (x + t) + "V" + (y + t) + "H" + (x + w) + "V" + y + "H" + x + "Z";
+    if (s.ori === 3) return "M" + (x + w) + " " + (y + h) + "H" + (x + w - t) + "V" + (y + t) + "H" + x + "V" + y + "H" + (x + w) + "Z";
+    return "M" + x + " " + y + "H" + (x + t) + "V" + (y + h - t) + "H" + (x + w) + "V" + (y + h) + "H" + x + "Z";
+  }
+
+  function render(model, turbSeed) {
+    if (machine) machine.stop();
+    while (art.firstChild) art.removeChild(art.firstChild);
+    art.setAttribute("viewBox", "0 0 " + model.W + " " + model.H);
+    art.setAttribute("width", model.W);
+    art.setAttribute("height", model.H);
+    stage.style.height = model.H + "px";
+
+    var defs = svgEl("defs", {});
+    var wool = svgEl("filter", {
+      id: "wool",
+      filterUnits: "userSpaceOnUse",
+      primitiveUnits: "userSpaceOnUse",
+      x: "-24",
+      y: "-24",
+      width: String(model.W + 48),
+      height: String(model.H + 48),
+      "color-interpolation-filters": "sRGB"
+    });
+    wool.appendChild(svgEl("feTurbulence", {
+      type: "turbulence",
+      baseFrequency: "0.055 0.09",
+      numOctaves: "3",
+      seed: String(turbSeed % 40),
+      stitchTiles: "stitch",
+      result: "nap"
+    }));
+    wool.appendChild(svgEl("feDisplacementMap", {
+      in: "SourceGraphic",
+      in2: "nap",
+      scale: model.mode === "narrow" ? "4.5" : "5.5",
+      xChannelSelector: "R",
+      yChannelSelector: "G",
+      result: "fuzzy"
+    }));
+    wool.appendChild(svgEl("feGaussianBlur", {
+      in: "fuzzy",
+      stdDeviation: "0.35",
+      result: "soft"
+    }));
+    defs.appendChild(wool);
+    art.appendChild(defs);
+
+    var shapeLayer = svgEl("g", { id: "shapeDrift", filter: "url(#wool)" });
+    model.shapes.forEach(function (s, index) {
+      var node;
+      var cx;
+      var cy;
+      if (s.kind === "disc") {
+        node = svgEl("circle", { cx: s.cx.toFixed(1), cy: s.cy.toFixed(1), r: s.r.toFixed(1), fill: "var(--red)" });
+        cx = s.cx;
+        cy = s.cy;
+      } else if (s.kind === "bar") {
+        node = svgEl("rect", { x: s.x.toFixed(1), y: s.y.toFixed(1), width: s.w.toFixed(1), height: s.h.toFixed(1), fill: "var(--" + s.color + ")" });
+        cx = s.bounds.x + s.bounds.w / 2;
+        cy = s.bounds.y + s.bounds.h / 2;
+      } else {
+        node = svgEl("path", { d: lPath(s), fill: "var(--" + s.color + ")" });
+        cx = s.bounds.x + s.bounds.w / 2;
+        cy = s.bounds.y + s.bounds.h / 2;
+      }
+      var g = svgEl("g", { class: "actor" });
+      g.appendChild(node);
+      shapeLayer.appendChild(g);
+      s.actor = g;
+      s.cx0 = cx;
+      s.cy0 = cy;
+      s.index = index;
+    });
+    art.appendChild(shapeLayer);
+
+    var lineDrift = svgEl("g", { id: "lineDrift" });
+    var lineLayer = svgEl("g", { filter: "url(#wool)" });
+    model.routes.forEach(function (pts) {
+      var drawn = trimRoute(pts, model.nodes, model.stroke);
+      lineLayer.appendChild(svgEl("path", {
+        d: pathD(drawn),
+        fill: "none",
+        stroke: "var(--ink)",
+        "stroke-width": String(model.stroke),
+        "stroke-linejoin": "miter",
+        "stroke-miterlimit": "2",
+        "stroke-linecap": "butt"
+      }));
+    });
+
+    var termRng = mulberry32(seed ^ 0x9e3779b9);
+    model.nodes.forEach(function (node) {
+      var term = svgEl("g", {});
+      if (node.terminal === "knob") {
+        term.appendChild(svgEl("circle", {
+          cx: node.x,
+          cy: node.y,
+          r: (model.stroke * 0.64).toFixed(1),
+          fill: "var(--ink)"
+        }));
+      } else if (node.terminal === "loop") {
+        term.appendChild(svgEl("circle", {
+          cx: node.x,
+          cy: node.y,
+          r: loopR(model.stroke).toFixed(1),
+          fill: "none",
+          stroke: "var(--ink)",
+          "stroke-width": String(model.stroke)
+        }));
+      } else if (node.terminal === "keyhole") {
+        var dir = arrivalVector(node, model.routes);
+        var rot = dir.x === 1 ? 0 : dir.x === -1 ? 180 : dir.y === 1 ? 90 : -90;
+        var g = svgEl("g", {
+          transform: "translate(" + node.x + " " + node.y + ") rotate(" + rot + ")",
+          fill: "var(--ink)"
+        });
+        var kr = model.stroke * 0.86;
+        var kw = model.stroke * 0.7;
+        var kh = model.stroke * 0.62;
+        g.appendChild(svgEl("circle", { cx: "0", cy: "0", r: kr.toFixed(1) }));
+        g.appendChild(svgEl("rect", { x: (-kw / 2).toFixed(1), y: "0", width: kw.toFixed(1), height: kh.toFixed(1) }));
+        term.appendChild(g);
+      } else {
+        term.appendChild(svgEl("polygon", { points: pentagon(node, model.stroke, termRng), fill: "var(--ink)" }));
+      }
+      var knobActor = svgEl("g", { class: "actor" });
+      knobActor.appendChild(term);
+      lineLayer.appendChild(knobActor);
+      node.actor = knobActor;
+    });
+    lineDrift.appendChild(lineLayer);
+    art.appendChild(lineDrift);
+
+    model.nodes.forEach(function (node) {
+      var link = links.filter(function (a) { return a.getAttribute("href") === "#" + node.id; })[0];
+      var hotR = Math.max(22, visualRadius(node, model.stroke));
+      var hot = { x: node.x - hotR, y: node.y - hotR, w: hotR * 2, h: hotR * 2 };
+      var box = expand(union(hot, node.labelBox), 8);
+      link.style.left = box.x + "px";
+      link.style.top = box.y + "px";
+      link.style.width = box.w + "px";
+      link.style.height = box.h + "px";
+      var span = link.querySelector("span.name");
+      if (!span) {
+        link.textContent = "";
+        span = document.createElement("span");
+        span.className = "name";
+        span.textContent = node.label;
+        link.appendChild(span);
+      }
+      span.style.left = (node.labelBox.x - box.x) + "px";
+      span.style.top = (node.labelBox.y - box.y) + "px";
+      var knot = link.querySelector("span.knot");
+      if (!knot) {
+        knot = document.createElement("span");
+        knot.className = "knot";
+        knot.setAttribute("aria-hidden", "true");
+        link.appendChild(knot);
+      }
+      var size = Math.max(48, visualRadius(node, model.stroke) * 2 + 10);
+      knot.style.width = size + "px";
+      knot.style.height = size + "px";
+      knot.style.left = (node.x - size / 2 - box.x) + "px";
+      knot.style.top = (node.y - size / 2 - box.y) + "px";
+    });
+
+    writing.style.left = model.pocket.x + "px";
+    writing.style.top = model.pocket.y + "px";
+    writing.style.width = model.pocket.w + "px";
+
+    var overlaps = 0;
+    model.nodes.forEach(function (node, i) {
+      if (rectsOverlap(node.labelBox, model.pocket, 0)) overlaps++;
+      for (var j = i + 1; j < model.nodes.length; j++) {
+        if (rectsOverlap(node.labelBox, model.nodes[j].labelBox, 0)) overlaps++;
+      }
+      model.shapes.forEach(function (s) {
+        if (rectsOverlap(node.labelBox, s.bounds, 0)) overlaps++;
+        if (rectsOverlap(model.pocket, s.bounds, 0)) overlaps++;
+      });
+    });
+    var lineHits = 0;
+    model.nodes.forEach(function (node) {
+      if (boxHitsRoutes(node.labelBox, model.routes, node, model.stroke)) lineHits++;
+    });
+    stage.dataset.overlaps = String(overlaps);
+    stage.dataset.lineHits = String(lineHits);
+    stage.dataset.mode = model.mode;
+    stage.dataset.shapes = String(model.shapes.length);
+    machine = armMachine(model);
+    window.__machine = machine;
+  }
+
+  function knownId(id) {
+    for (var i = 0; i < pages.length; i++) if (pages[i].id === id) return id;
+    return "";
+  }
+
+  function readStation() {
+    try { return knownId(sessionStorage.getItem("miro-yarn-station")); } catch (e) { return ""; }
+  }
+
+  function writeStation(id) {
+    try { sessionStorage.setItem("miro-yarn-station", id); } catch (e) {}
+  }
+
+  function currentId() {
+    return knownId(location.hash.replace("#", "")) || readStation() || "index";
+  }
+
+  function show(id, fromClick) {
+    sections.forEach(function (section) {
+      section.classList.toggle("is-current", section.id === id);
+    });
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = id === "index" ? SITE_COPY.name : pages.filter(function (p) { return p.id === id; })[0].label + " — " + SITE_COPY.name;
+    if (fromClick && stage.dataset.mode === "narrow") {
+      var rect = writing.getBoundingClientRect();
+      if (rect.top < 8 || rect.bottom > window.innerHeight - 8) {
+        writing.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  var machine = null;
+
+  function clothClear(box, model) {
+    if (rectsOverlap(box, model.pocket, 14)) return false;
+    for (var i = 0; i < model.nodes.length; i++) {
+      if (rectsOverlap(box, model.nodes[i].labelBox, 14)) return false;
+    }
+    return box.x >= 4 && box.y >= 4 && box.x + box.w <= model.W - 4 && box.y + box.h <= model.H - 4;
+  }
+
+  function setXform(el, cx, cy, tx, ty, rot, sx, sy) {
+    if (!el) return;
+    el.setAttribute("transform",
+      "translate(" + (cx + tx).toFixed(2) + " " + (cy + ty).toFixed(2) + ") rotate(" + rot.toFixed(2) + ") scale(" + sx.toFixed(3) + " " + sy.toFixed(3) + ") translate(" + (-cx).toFixed(2) + " " + (-cy).toFixed(2) + ")");
+  }
+
+  function traceTrack(routes) {
+    var pool = routes.map(function (pts) {
+      return pts.map(function (p) { return { x: p.x, y: p.y }; });
+    });
+    if (!pool.length) return [];
+    function key(p) { return Math.round(p.x) + "," + Math.round(p.y); }
+    var deg = {};
+    pool.forEach(function (pts) {
+      deg[key(pts[0])] = (deg[key(pts[0])] || 0) + 1;
+      deg[key(pts[pts.length - 1])] = (deg[key(pts[pts.length - 1])] || 0) + 1;
+    });
+    var poly = null;
+    pool.forEach(function (pts) {
+      if (deg[key(pts[0])] === 1 && !poly) poly = pts.slice();
+      else if (deg[key(pts[pts.length - 1])] === 1 && !poly) poly = pts.slice().reverse();
+    });
+    if (!poly) poly = pool[0].slice();
+    var used = {};
+    pool.forEach(function (pts, i) {
+      if (pts[0].x === poly[0].x && pts[0].y === poly[0].y && pts[pts.length - 1].x === poly[poly.length - 1].x && pts[pts.length - 1].y === poly[poly.length - 1].y) used[i] = true;
+      if (poly.length && pts.length && key(pts[0]) === key(poly[0]) && key(pts[pts.length - 1]) === key(poly[poly.length - 1])) used[i] = true;
+    });
+    var guard = 0;
+    while (guard++ < 24) {
+      var end = poly[poly.length - 1];
+      var best = -1;
+      var bestD = 8;
+      var flip = false;
+      for (var i = 0; i < pool.length; i++) {
+        if (used[i]) continue;
+        var pts = pool[i];
+        var d0 = Math.hypot(pts[0].x - end.x, pts[0].y - end.y);
+        var d1 = Math.hypot(pts[pts.length - 1].x - end.x, pts[pts.length - 1].y - end.y);
+        if (d0 < bestD) { bestD = d0; best = i; flip = false; }
+        if (d1 < bestD) { bestD = d1; best = i; flip = true; }
+      }
+      if (best < 0) break;
+      used[best] = true;
+      var add = pool[best].slice();
+      if (flip) add.reverse();
+      for (var s = 1; s < add.length; s++) poly.push(add[s]);
+    }
+    pool.forEach(function (pts, i) {
+      if (used[i]) return;
+      var a = pts[0];
+      var b = pts[pts.length - 1];
+      var bestAt = 0;
+      var bestD = Infinity;
+      var fromEnd = false;
+      poly.forEach(function (p, pi) {
+        var da = Math.hypot(p.x - a.x, p.y - a.y);
+        var db = Math.hypot(p.x - b.x, p.y - b.y);
+        if (da < bestD) { bestD = da; bestAt = pi; fromEnd = false; }
+        if (db < bestD) { bestD = db; bestAt = pi; fromEnd = true; }
+      });
+      var spur = pts.slice();
+      if (fromEnd) spur.reverse();
+      var back = spur.slice().reverse();
+      var head = poly.slice(0, bestAt + 1);
+      var tail = poly.slice(bestAt);
+      poly = head.concat(spur.slice(1)).concat(back.slice(1)).concat(tail.slice(1));
+    });
+    var clean = [poly[0]];
+    for (var c = 1; c < poly.length; c++) {
+      if (Math.hypot(poly[c].x - clean[clean.length - 1].x, poly[c].y - clean[clean.length - 1].y) > 0.5) clean.push(poly[c]);
+    }
+    return clean;
+  }
+
+  function pathLen(poly) {
+    var n = 0;
+    for (var i = 1; i < poly.length; i++) n += Math.hypot(poly[i].x - poly[i - 1].x, poly[i].y - poly[i - 1].y);
+    return n;
+  }
+
+  function pointAt(poly, dist) {
+    var acc = 0;
+    for (var i = 1; i < poly.length; i++) {
+      var len = Math.hypot(poly[i].x - poly[i - 1].x, poly[i].y - poly[i - 1].y) || 0.001;
+      if (acc + len >= dist) {
+        var t = (dist - acc) / len;
+        return {
+          x: poly[i - 1].x + (poly[i].x - poly[i - 1].x) * t,
+          y: poly[i - 1].y + (poly[i].y - poly[i - 1].y) * t,
+          dx: Math.sign(poly[i].x - poly[i - 1].x),
+          dy: Math.sign(poly[i].y - poly[i - 1].y)
+        };
+      }
+      acc += len;
+    }
+    var last = poly[poly.length - 1];
+    return { x: last.x, y: last.y, dx: 0, dy: 0 };
+  }
+
+  function distOf(poly, node) {
+    var acc = 0;
+    var best = 0;
+    var bestD = Infinity;
+    for (var i = 1; i < poly.length; i++) {
+      var len = Math.hypot(poly[i].x - poly[i - 1].x, poly[i].y - poly[i - 1].y) || 0.001;
+      var steps = Math.max(1, Math.ceil(len / 6));
+      for (var s = 0; s <= steps; s++) {
+        var t = s / steps;
+        var x = poly[i - 1].x + (poly[i].x - poly[i - 1].x) * t;
+        var y = poly[i - 1].y + (poly[i].y - poly[i - 1].y) * t;
+        var d = Math.hypot(x - node.x, y - node.y);
+        if (d < bestD) { bestD = d; best = acc + len * t; }
+      }
+      acc += len;
+    }
+    return bestD < 36 ? best : null;
+  }
+
+  function simpleTrack(routes) {
+    var edges = routes.map(function (pts) {
+      return pts.map(function (q) { return { x: q.x, y: q.y }; });
+    }).filter(function (pts) { return pts.length >= 2; });
+    function kk(p) { return Math.round(p.x) + "," + Math.round(p.y); }
+    var loc = {};
+    var adj = {};
+    edges.forEach(function (pts, i) {
+      var a = pts[0];
+      var b = pts[pts.length - 1];
+      loc[kk(a)] = a;
+      loc[kk(b)] = b;
+      (adj[kk(a)] = adj[kk(a)] || []).push({ i: i, to: kk(b) });
+      (adj[kk(b)] = adj[kk(b)] || []).push({ i: i, to: kk(a) });
+    });
+    var best = [];
+    function dfs(key, used, poly) {
+      var list = adj[key] || [];
+      var extended = false;
+      list.forEach(function (hop) {
+        if (used[hop.i]) return;
+        extended = true;
+        var pts = edges[hop.i].slice();
+        if (kk(pts[0]) !== key) pts.reverse();
+        used[hop.i] = true;
+        dfs(hop.to, used, poly.concat(pts.slice(1)));
+        used[hop.i] = false;
+      });
+      if (!extended && poly.length > best.length) best = poly.slice();
+    }
+    Object.keys(adj).forEach(function (key) {
+      if ((adj[key] || []).length !== 1) return;
+      dfs(key, {}, [loc[key]]);
+    });
+    if (best.length < 2 && edges.length) best = edges[0].slice();
+    var clean = [];
+    best.forEach(function (p) {
+      if (!clean.length || Math.hypot(p.x - clean[clean.length - 1].x, p.y - clean[clean.length - 1].y) > 0.5) clean.push(p);
+    });
+    return clean;
+  }
+
+  function armMachine(model) {
+    var rng = mulberry32(seed ^ 0x51f1e);
+    var poly = simpleTrack(model.routes);
+    if (poly.length < 2) {
+      return { stop: function () {}, play: function () {}, toward: function (id, done) { done(); }, seek: function () {} };
+    }
+    var length = pathLen(poly);
+
+    function freeBox(w, h, anchors, avoidShapes) {
+      for (var a = 0; a < anchors.length; a++) {
+        var box = { x: anchors[a].x, y: anchors[a].y, w: w, h: h };
+        if (!clothClear(box, model)) continue;
+        if (avoidShapes) {
+          var hitShape = false;
+          for (var s = 0; s < model.shapes.length; s++) {
+            if (rectsOverlap(box, model.shapes[s].bounds, 12)) hitShape = true;
+          }
+          if (hitShape) continue;
+        }
+        return box;
+      }
+      return null;
+    }
+    function around(origin, w, h) {
+      var anchors = [];
+      for (var ring = 36; ring <= 150; ring += 24) {
+        anchors.push({ x: origin.x + ring, y: origin.y - h / 2 });
+        anchors.push({ x: origin.x - ring - w, y: origin.y - h / 2 });
+        anchors.push({ x: origin.x - w / 2, y: origin.y - ring - h });
+        anchors.push({ x: origin.x - w / 2, y: origin.y + ring });
+      }
+      return anchors;
+    }
+
+    var end = poly[poly.length - 1];
+    var stringBox = freeBox(18, 58, around(end, 18, 58), true);
+    var flagBox = freeBox(28, 40, around({ x: end.x, y: end.y - 10 }, 28, 40), true);
+    var props = svgEl("g", { id: "machine" });
+    var beadColor = ["#F0DED5", "#CB7802", "#B90103"][Math.floor(rng() * 3)];
+    var trail = [];
+    for (var ti = 0; ti < 6; ti++) {
+      var tg = svgEl("g", { class: "trail" });
+      tg.appendChild(svgEl("circle", {
+        r: String(11 - ti),
+        fill: beadColor,
+        opacity: String(0.34 - ti * 0.05)
+      }));
+      props.appendChild(tg);
+      trail.push(tg);
+    }
+    var shadowG = svgEl("g", { id: "bead-shadow" });
+    shadowG.appendChild(svgEl("ellipse", { rx: "16", ry: "6", fill: "#11090F", opacity: "0.28" }));
+    props.appendChild(shadowG);
+    var bead = svgEl("g", { id: "bead" });
+    bead.appendChild(svgEl("circle", { r: "16", fill: beadColor, stroke: "var(--ink)", "stroke-width": "3.5" }));
+    var stringEl = null;
+    var stringAt = null;
+    if (stringBox) {
+      stringAt = { x: stringBox.x + 8, y: stringBox.y };
+      stringEl = svgEl("g", {});
+      stringEl.appendChild(svgEl("path", {
+        d: "M" + stringAt.x + " " + stringAt.y + " l 0 22 l 10 0 l 0 24",
+        fill: "none",
+        stroke: "var(--ink)",
+        "stroke-width": "5",
+        "stroke-linejoin": "miter",
+        "stroke-linecap": "butt"
+      }));
+      props.appendChild(stringEl);
+    }
+    var flagEl = null;
+    var flagAt = null;
+    if (flagBox) {
+      flagAt = { x: flagBox.x + 6, y: flagBox.y + flagBox.h - 2 };
+      flagEl = svgEl("g", {});
+      flagEl.appendChild(svgEl("path", {
+        d: "M" + flagAt.x + " " + flagAt.y + " l 0 -34 l 22 8 l -22 8 z",
+        fill: "var(--red)"
+      }));
+      props.appendChild(flagEl);
+    }
+    props.appendChild(bead);
+    art.appendChild(props);
+
+    function swept(shape, tx, ty, rot) {
+      var rad = Math.abs(rot) * Math.PI / 180;
+      var bw = shape.bounds.w * Math.abs(Math.cos(rad)) + shape.bounds.h * Math.abs(Math.sin(rad));
+      var bh = shape.bounds.w * Math.abs(Math.sin(rad)) + shape.bounds.h * Math.abs(Math.cos(rad));
+      return {
+        x: shape.cx0 + tx - bw / 2,
+        y: shape.cy0 + ty - bh / 2,
+        w: bw,
+        h: bh
+      };
+    }
+    function moveClear(shape, tx, ty, rot) {
+      var marks = [0, 0.5, 1, -0.08];
+      for (var i = 0; i < marks.length; i++) {
+        var p = marks[i];
+        if (!clothClear(swept(shape, tx * p, ty * p, rot * p), model)) return false;
+      }
+      return true;
+    }
+    function planMove(shape, gx, gy, rot) {
+      var dx = gx - shape.cx0;
+      var dy = gy - shape.cy0;
+      var base = Math.atan2(dy, dx);
+      var dists = [170, 140, 110, 80, 56];
+      var angles = [0, 0.4, -0.4, 0.9, -0.9, 1.4, -1.4];
+      for (var di = 0; di < dists.length; di++) {
+        for (var ai = 0; ai < angles.length; ai++) {
+          var ang = base + angles[ai];
+          var tx = Math.cos(ang) * dists[di];
+          var ty = Math.sin(ang) * dists[di];
+          if (moveClear(shape, tx, ty, rot)) return { tx: tx, ty: ty, rot: rot };
+        }
+      }
+      var cards = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (var dist = 140; dist >= 40; dist -= 20) {
+        for (var c = 0; c < cards.length; c++) {
+          var tx = cards[c][0] * dist;
+          var ty = cards[c][1] * dist;
+          if (moveClear(shape, tx, ty, rot)) return { tx: tx, ty: ty, rot: rot };
+        }
+      }
+      if (rot && moveClear(shape, 0, 0, rot)) return { tx: 0, ty: 0, rot: rot };
+      return { tx: 0, ty: 0, rot: 0 };
+    }
+
+    var pool = model.shapes.slice();
+    function take(pred) {
+      if (!pool.length) return null;
+      var idx = 0;
+      for (var i = 0; i < pool.length; i++) {
+        if (pred(pool[i])) { idx = i; break; }
+      }
+      return pool.splice(idx, 1)[0];
+    }
+    var tip = take(function (s) { return s.kind !== "disc"; });
+    var knocked = take(function (s) { return s.kind === "bar" || s.kind === "l"; });
+    var seesaw = take(function (s) { return s.kind === "bar" || s.kind === "l"; });
+    var roller = take(function (s) { return s.kind === "disc"; }) || take(function () { return true; });
+    var faller = take(function () { return true; });
+    var extra = take(function () { return true; });
+
+    function nodeNear(dist) {
+      var p = pointAt(poly, dist);
+      var best = model.nodes[0];
+      var bestD = Infinity;
+      model.nodes.forEach(function (n) {
+        var dd = Math.hypot(n.x - p.x, n.y - p.y);
+        if (dd < bestD) { bestD = dd; best = n; }
+      });
+      return best;
+    }
+
+    var events = [];
+    var t = 0.15;
+    function add(ev) {
+      ev.t = t;
+      events.push(ev);
+      t += ev.step;
+      return ev;
+    }
+
+    var dMark = [0, length * 0.3, length * 0.58, length * 0.8, length];
+    add({ type: "bead", dur: 1.55, step: 1.4, d0: dMark[0], d1: dMark[1], kind: "cruise" });
+    var knob1 = nodeNear(dMark[1]);
+    add({ type: "knob", dur: 0.7, step: 0.48, node: knob1, verb: "swing" });
+
+    if (tip && knocked) {
+      var onto = planMove(tip, knocked.cx0, knocked.cy0, (knocked.cx0 >= tip.cx0 ? 1 : -1) * 68);
+      add({ type: "move", dur: 0.9, step: 0.66, shape: tip, tx: onto.tx, ty: onto.ty, rot: onto.rot, curve: "travel" });
+      var away = planMove(knocked, knocked.cx0 + (onto.tx >= 0 ? 90 : -90), knocked.cy0 + (Math.abs(onto.ty) > Math.abs(onto.tx) ? 0 : 36), 18);
+      add({ type: "move", dur: 0.85, step: 0.78, shape: knocked, tx: away.tx, ty: away.ty, rot: away.rot, curve: "travel" });
+    } else if (tip) {
+      var solo = planMove(tip, tip.cx0 + 80, tip.cy0 + 50, 60);
+      add({ type: "move", dur: 0.9, step: 0.8, shape: tip, tx: solo.tx, ty: solo.ty, rot: solo.rot, curve: "travel" });
+    }
+
+    if (seesaw) {
+      var sawRot = rng() < 0.5 ? 46 : -46;
+      if (!moveClear(seesaw, 0, 0, sawRot)) sawRot = sawRot > 0 ? 28 : -28;
+      add({ type: "move", dur: 0.9, step: 0.5, shape: seesaw, tx: 0, ty: 0, rot: sawRot, curve: "seesaw" });
+    }
+    add({ type: "bead", dur: 1.45, step: 1.3, d0: dMark[1], d1: dMark[2], kind: "launch" });
+
+    if (roller) {
+      var aim = nodeNear(dMark[2]);
+      var roll = planMove(roller, aim.x, aim.y, 0);
+      var rollDist = Math.hypot(roll.tx, roll.ty);
+      var radius = roller.r || roller.bounds.w / 2 || 40;
+      roll.rot = rollDist > 12 ? (roll.tx >= 0 ? 1 : -1) * Math.min(220, Math.max(70, (rollDist / radius) * (180 / Math.PI))) : 0;
+      if (!moveClear(roller, roll.tx, roll.ty, 0)) { roll.tx *= 0.6; roll.ty *= 0.6; }
+      add({ type: "move", dur: 1.0, step: 0.78, shape: roller, tx: roll.tx, ty: roll.ty, rot: roll.rot, curve: "travel" });
+      add({ type: "knob", dur: 0.6, step: 0.42, node: aim, verb: "pop" });
+    }
+
+    add({ type: "bead", dur: 1.5, step: 1.35, d0: dMark[2], d1: dMark[3], kind: "drop" });
+
+    if (faller) {
+      var land = extra || knocked || tip;
+      var fall = land ? planMove(faller, land.cx0, land.cy0 + 30, 24) : planMove(faller, faller.cx0, faller.cy0 + 90, 20);
+      add({ type: "move", dur: 0.9, step: 0.7, shape: faller, tx: fall.tx, ty: fall.ty, rot: fall.rot, curve: "travel" });
+    }
+    if (extra && extra !== faller) {
+      var kick = planMove(extra, extra.cx0 + 100, extra.cy0, -22);
+      add({ type: "move", dur: 0.8, step: 0.62, shape: extra, tx: kick.tx, ty: kick.ty, rot: kick.rot, curve: "travel" });
+    }
+    add({ type: "string", dur: 0.75, step: 0.55 });
+    add({ type: "flag", dur: 0.7, step: 0.6 });
+    add({ type: "bead", dur: 1.45, step: 1.45, d0: dMark[3], d1: dMark[4], kind: "cruise" });
+    var total = t;
+
+    if (total < 12 || total > 18) {
+      var factor = 15 / total;
+      events.forEach(function (ev) {
+        ev.t *= factor;
+        ev.dur *= factor;
+        ev.step *= factor;
+      });
+      total *= factor;
+    }
+    var handoffs = events.filter(function (ev) {
+      return ev.type === "move" || ev.type === "flag";
+    }).slice(0, 5).map(function (ev) {
+      return (ev.t + ev.dur * 0.72).toFixed(2);
+    });
+    stage.dataset.handoffs = handoffs.join(",");
+    stage.dataset.chainDur = total.toFixed(2);
+    window.__chainPlan = events.filter(function (ev) { return ev.type === "move"; }).map(function (ev) {
+      return { tx: Math.round(ev.tx), ty: Math.round(ev.ty), rot: Math.round(ev.rot), t: +ev.t.toFixed(2), dur: +ev.dur.toFixed(2) };
+    });
+
+    function eased(u) {
+      if (u <= 0) return 0;
+      if (u >= 1) return 1;
+      if (u < 0.16) return -0.1 * Math.sin((u / 0.16) * Math.PI);
+      if (u < 0.74) {
+        var a = (u - 0.16) / 0.58;
+        return a * a;
+      }
+      var b = (u - 0.74) / 0.26;
+      return 1 + Math.sin(b * Math.PI) * 0.07 * (1 - b);
+    }
+    function seesawCurve(u) {
+      if (u <= 0) return 0;
+      if (u >= 1) return 0.42;
+      if (u < 0.14) return -0.18 * Math.sin((u / 0.14) * Math.PI);
+      if (u < 0.58) return (u - 0.14) / 0.44;
+      var b = (u - 0.58) / 0.42;
+      return 1 - 0.58 * b;
+    }
+    function travelEase(u, kind) {
+      if (u <= 0) return 0;
+      if (u >= 1) return 1;
+      if (kind === "drop") return u * u;
+      if (kind === "climb") return 1 - (1 - u) * (1 - u);
+      if (kind === "launch") return u * (0.35 + 0.65 * u);
+      return u * u * (3 - 2 * u);
+    }
+    function squashOf(u) {
+      var c = Math.abs(u - 0.74);
+      if (c > 0.14) return 0;
+      return Math.cos((c / 0.14) * Math.PI * 0.5);
+    }
+    function beadD(time) {
+      var d = 0;
+      for (var i = 0; i < events.length; i++) {
+        var ev = events[i];
+        if (ev.type !== "bead") continue;
+        if (time < ev.t) break;
+        if (time >= ev.t + ev.dur) d = ev.d1;
+        else {
+          var u = (time - ev.t) / ev.dur;
+          d = ev.d0 + (ev.d1 - ev.d0) * travelEase(u, ev.kind);
+          break;
+        }
+      }
+      return Math.max(0, Math.min(length, d));
+    }
+    function beadDrop(time) {
+      for (var i = 0; i < events.length; i++) {
+        var ev = events[i];
+        if (ev.type !== "bead" || ev.kind !== "drop") continue;
+        var u = (time - ev.t) / ev.dur;
+        if (u > 0.72 && u < 1.05) {
+          var w = u < 1 ? (u - 0.72) / 0.28 : 1 - (u - 1) / 0.05;
+          return Math.sin(Math.max(0, Math.min(1, w)) * Math.PI) * 18;
+        }
+      }
+      return 0;
+    }
+
+    function drawShape(shape, tx, ty, rot, sq) {
+      if (!shape || !shape.actor) return;
+      setXform(shape.actor, shape.cx0, shape.cy0, tx, ty, rot, 1 + 0.24 * sq, 1 - 0.2 * sq);
+    }
+    function drawFrame(time) {
+      var d = beadD(time);
+      var p = pointAt(poly, d);
+      var drop = beadDrop(time);
+      var sx = drop > 8 ? 1.35 : 1;
+      var sy = drop > 8 ? 0.68 : 1;
+      for (var i = 0; i < trail.length; i++) {
+        var back = pointAt(poly, Math.max(0, beadD(time - (i + 1) * 0.05)));
+        trail[i].setAttribute("transform", "translate(" + back.x.toFixed(1) + " " + back.y.toFixed(1) + ")");
+      }
+      shadowG.setAttribute("transform", "translate(" + (p.x + 8).toFixed(1) + " " + (p.y + drop + 12).toFixed(1) + ")");
+      bead.setAttribute("transform", "translate(" + p.x.toFixed(2) + " " + (p.y + drop).toFixed(2) + ") scale(" + sx.toFixed(3) + " " + sy.toFixed(3) + ")");
+
+      events.forEach(function (ev) {
+        if (ev.type === "move" && ev.shape) {
+          var u = time < ev.t ? -1 : Math.min(1, (time - ev.t) / ev.dur);
+          var prog = u < 0 ? 0 : (ev.curve === "seesaw" ? seesawCurve(u) : eased(u));
+          var sq = u < 0 ? 0 : squashOf(u);
+          drawShape(ev.shape, ev.tx * prog, ev.ty * prog, ev.rot * prog, sq);
+        } else if (ev.type === "knob" && ev.node && ev.node.actor) {
+          if (time < ev.t || time > ev.t + ev.dur) {
+            ev.node.actor.removeAttribute("transform");
+          } else {
+            var ku = (time - ev.t) / ev.dur;
+            var s = Math.sin(ku * Math.PI);
+            if (ev.verb === "pop") setXform(ev.node.actor, ev.node.x, ev.node.y, 0, 0, 0, 1 + 0.55 * s, 1 - 0.32 * s);
+            else setXform(ev.node.actor, ev.node.x, ev.node.y, 0, 0, 36 * s, 1, 1);
+          }
+        } else if (ev.type === "string" && stringEl && stringAt) {
+          var su = time < ev.t ? -1 : Math.min(1, (time - ev.t) / ev.dur);
+          var ang = su < 0 || su >= 1 ? 0 : Math.sin(su * Math.PI * 3.2) * 18 * (1 - su);
+          setXform(stringEl, stringAt.x, stringAt.y, 0, 0, ang, 1, 1);
+        } else if (ev.type === "flag" && flagEl && flagAt) {
+          var fu = time < ev.t ? -1 : Math.min(1, (time - ev.t) / ev.dur);
+          var hang = fu < 0 ? 74 : 74 * (1 - Math.max(0, eased(fu)));
+          if (fu >= 1) hang = 0;
+          setXform(flagEl, flagAt.x, flagAt.y, 0, 0, hang, 1, 1);
+        }
+      });
+      if (flagEl && flagAt && !events.some(function (ev) { return ev.type === "flag" && time >= ev.t; })) {
+        setXform(flagEl, flagAt.x, flagAt.y, 0, 0, 74, 1, 1);
+      }
+    }
+
+    function yarnKey(p) { return Math.round(p.x) + "," + Math.round(p.y); }
+
+    function yarnGraph() {
+      var raw = [];
+      model.routes.forEach(function (pts) {
+        for (var i = 1; i < pts.length; i++) {
+          var a = pts[i - 1];
+          var b = pts[i];
+          if (Math.hypot(b.x - a.x, b.y - a.y) >= 1) raw.push({ a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y } });
+        }
+      });
+      function pointOn(seg, p, eps) {
+        var dx = seg.b.x - seg.a.x;
+        var dy = seg.b.y - seg.a.y;
+        var len2 = dx * dx + dy * dy;
+        if (len2 < 1) return null;
+        var t = ((p.x - seg.a.x) * dx + (p.y - seg.a.y) * dy) / len2;
+        if (t < -0.001 || t > 1.001) return null;
+        var x = seg.a.x + dx * t;
+        var y = seg.a.y + dy * t;
+        if (Math.hypot(p.x - x, p.y - y) > eps) return null;
+        return { t: Math.max(0, Math.min(1, t)), x: x, y: y };
+      }
+      var cuts = raw.map(function () { return []; });
+      function addCut(index, hit) {
+        if (!hit || hit.t <= 0.002 || hit.t >= 0.998) return;
+        cuts[index].push(hit);
+      }
+      var marks = [];
+      raw.forEach(function (seg) { marks.push(seg.a, seg.b); });
+      model.nodes.forEach(function (node) { marks.push({ x: node.x, y: node.y }); });
+      for (var s = 0; s < raw.length; s++) {
+        for (var m = 0; m < marks.length; m++) addCut(s, pointOn(raw[s], marks[m], 1.6));
+      }
+      for (var i = 0; i < raw.length; i++) {
+        for (var j = i + 1; j < raw.length; j++) {
+          var A = raw[i];
+          var B = raw[j];
+          var dax = A.b.x - A.a.x;
+          var day = A.b.y - A.a.y;
+          var dbx = B.b.x - B.a.x;
+          var dby = B.b.y - B.a.y;
+          var denom = dax * dby - day * dbx;
+          if (Math.abs(denom) < 0.01) continue;
+          var t = ((B.a.x - A.a.x) * dby - (B.a.y - A.a.y) * dbx) / denom;
+          var u = ((B.a.x - A.a.x) * day - (B.a.y - A.a.y) * dax) / denom;
+          if (t > 0.002 && t < 0.998 && u > 0.002 && u < 0.998) {
+            addCut(i, { t: t, x: A.a.x + dax * t, y: A.a.y + day * t });
+            addCut(j, { t: u, x: A.a.x + dax * t, y: A.a.y + day * t });
+          }
+        }
+      }
+      var adj = {};
+      var loc = {};
+      function link(a, b) {
+        var len = Math.hypot(b.x - a.x, b.y - a.y);
+        if (len < 0.5) return;
+        var ka = yarnKey(a);
+        var kb = yarnKey(b);
+        loc[ka] = { x: a.x, y: a.y };
+        loc[kb] = { x: b.x, y: b.y };
+        (adj[ka] = adj[ka] || []).push({ key: kb, len: len });
+        (adj[kb] = adj[kb] || []).push({ key: ka, len: len });
+      }
+      raw.forEach(function (seg, index) {
+        var pts = [{ t: 0, x: seg.a.x, y: seg.a.y }].concat(cuts[index], [{ t: 1, x: seg.b.x, y: seg.b.y }]);
+        pts.sort(function (p, q) { return p.t - q.t; });
+        for (var k = 1; k < pts.length; k++) link(pts[k - 1], pts[k]);
+      });
+      var stations = {};
+      model.nodes.forEach(function (node) {
+        var best = null;
+        var bestD = Infinity;
+        Object.keys(loc).forEach(function (key) {
+          var d = Math.hypot(loc[key].x - node.x, loc[key].y - node.y);
+          if (d < bestD) { bestD = d; best = key; }
+        });
+        if (best && bestD > 2 && bestD <= 10) {
+          var host = loc[best];
+          var stub = yarnKey(node);
+          loc[stub] = { x: node.x, y: node.y };
+          (adj[best] = adj[best] || []).push({ key: stub, len: bestD });
+          (adj[stub] = adj[stub] || []).push({ key: best, len: bestD });
+          best = stub;
+          bestD = 0;
+        }
+        stations[node.id] = best;
+        node.onYarn = bestD;
+      });
+      return { adj: adj, loc: loc, stations: stations };
+    }
+
+    var graph = yarnGraph();
+
+    function projectPoint(x, y) {
+      var best = { dist: Infinity, x: x, y: y, a: { x: x, y: y }, b: { x: x, y: y } };
+      model.routes.forEach(function (pts) {
+        for (var i = 1; i < pts.length; i++) {
+          var a = pts[i - 1];
+          var b = pts[i];
+          var dx = b.x - a.x;
+          var dy = b.y - a.y;
+          var len2 = dx * dx + dy * dy || 1;
+          var t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / len2));
+          var px = a.x + dx * t;
+          var py = a.y + dy * t;
+          var dist = Math.hypot(x - px, y - py);
+          if (dist < best.dist) best = { dist: dist, x: px, y: py, a: a, b: b };
+        }
+      });
+      return best;
+    }
+
+    function shortestKeys(adj, from, to) {
+      if (!from || !to) return null;
+      if (from === to) return [from];
+      var dist = {};
+      var prev = {};
+      var queue = [from];
+      dist[from] = 0;
+      while (queue.length) {
+        var bestI = 0;
+        for (var i = 1; i < queue.length; i++) {
+          if (dist[queue[i]] < dist[queue[bestI]]) bestI = i;
+        }
+        var cur = queue.splice(bestI, 1)[0];
+        if (cur === to) break;
+        (adj[cur] || []).forEach(function (edge) {
+          var next = dist[cur] + edge.len;
+          if (dist[edge.key] == null || next < dist[edge.key]) {
+            dist[edge.key] = next;
+            prev[edge.key] = cur;
+            if (queue.indexOf(edge.key) < 0) queue.push(edge.key);
+          }
+        });
+      }
+      if (dist[to] == null) return null;
+      var keys = [to];
+      var walk = to;
+      while (walk !== from) {
+        walk = prev[walk];
+        if (!walk) return null;
+        keys.push(walk);
+      }
+      keys.reverse();
+      return keys;
+    }
+
+    function pathToStation(x, y, id) {
+      var target = graph.stations[id];
+      var proj = projectPoint(x, y);
+      var startKey = yarnKey(proj);
+      var adj = {};
+      Object.keys(graph.adj).forEach(function (key) { adj[key] = graph.adj[key].slice(); });
+      var loc = {};
+      Object.keys(graph.loc).forEach(function (key) { loc[key] = graph.loc[key]; });
+      if (!loc[startKey]) {
+        loc[startKey] = { x: proj.x, y: proj.y };
+        var ka = yarnKey(proj.a);
+        var kb = yarnKey(proj.b);
+        var la = Math.hypot(proj.x - proj.a.x, proj.y - proj.a.y);
+        var lb = Math.hypot(proj.x - proj.b.x, proj.y - proj.b.y);
+        adj[startKey] = [{ key: ka, len: la }, { key: kb, len: lb }];
+        (adj[ka] = adj[ka] || []).push({ key: startKey, len: la });
+        (adj[kb] = adj[kb] || []).push({ key: startKey, len: lb });
+      }
+      var keys = shortestKeys(adj, startKey, target);
+      var node = nodeById(id);
+      if (!keys) {
+        var mid = { x: node.x, y: y };
+        return Math.abs(x - node.x) > 1 && Math.abs(y - node.y) > 1
+          ? [{ x: x, y: y }, mid, { x: node.x, y: node.y }]
+          : [{ x: x, y: y }, { x: node.x, y: node.y }];
+      }
+      var pts = [];
+      keys.forEach(function (key) {
+        var p = loc[key];
+        if (p && (!pts.length || Math.hypot(p.x - pts[pts.length - 1].x, p.y - pts[pts.length - 1].y) > 0.5)) pts.push({ x: p.x, y: p.y });
+      });
+      if (!pts.length || Math.hypot(pts[pts.length - 1].x - node.x, pts[pts.length - 1].y - node.y) > 2) pts.push({ x: node.x, y: node.y });
+      return pts;
+    }
+
+    function nodeById(id) {
+      for (var i = 0; i < model.nodes.length; i++) if (model.nodes[i].id === id) return model.nodes[i];
+      return model.nodes[0];
+    }
+
+    function buildRoll(pts) {
+      var clean = [];
+      pts.forEach(function (p) {
+        if (!clean.length || Math.hypot(p.x - clean[clean.length - 1].x, p.y - clean[clean.length - 1].y) > 0.5) clean.push(p);
+      });
+      if (clean.length < 2) clean.push({ x: clean[0].x + 0.01, y: clean[0].y });
+      var samples = [{ d: 0, x: clean[0].x, y: clean[0].y, w: 1 }];
+      var travelled = 0;
+      for (var i = 1; i < clean.length; i++) {
+        var seg = Math.hypot(clean[i].x - clean[i - 1].x, clean[i].y - clean[i - 1].y);
+        var steps = Math.max(1, Math.ceil(seg / 12));
+        var corner = i < clean.length - 1 && (
+          (Math.abs(clean[i].x - clean[i - 1].x) > Math.abs(clean[i].y - clean[i - 1].y)) !==
+          (Math.abs(clean[i + 1].x - clean[i].x) > Math.abs(clean[i + 1].y - clean[i].y))
+        );
+        for (var s = 1; s <= steps; s++) {
+          var u = s / steps;
+          travelled += seg / steps;
+          var nearCorner = corner && Math.min(u, 1 - u) * seg < 32;
+          samples.push({
+            d: travelled,
+            x: clean[i - 1].x + (clean[i].x - clean[i - 1].x) * u,
+            y: clean[i - 1].y + (clean[i].y - clean[i - 1].y) * u,
+            w: nearCorner ? BUILD.bead.corner : 1
+          });
+        }
+      }
+      var clock = 0;
+      samples[0].t = 0;
+      for (var n = 1; n < samples.length; n++) {
+        var dd = samples[n].d - samples[n - 1].d;
+        var w = (samples[n].w + samples[n - 1].w) / 2;
+        clock += dd / Math.max(0.25, w);
+        samples[n].t = clock;
+      }
+      var dur = Math.max(BUILD.bead.min, Math.min(BUILD.bead.max, samples[samples.length - 1].d / BUILD.bead.pxPerSecond));
+      var scale = dur / Math.max(clock, 0.001);
+      samples.forEach(function (sample) { sample.t *= scale; });
+      if (BUILD.bead.ease === "gentle") {
+        samples.forEach(function (sample) {
+          var u = sample.t / Math.max(dur, 0.001);
+          var tail = u < 0.5 ? 0.5 * Math.pow(u * 2, 0.72) : 1 - 0.5 * Math.pow((1 - u) * 2, 0.72);
+          sample.t = (u * 0.4 + tail * 0.6) * dur;
+        });
+      }
+      var settle = BUILD.bead.settle == null ? 0.12 : BUILD.bead.settle;
+      var nudges = [];
+      model.nodes.forEach(function (node) {
+        var best = Infinity;
+        var at = 0;
+        var when = 0;
+        samples.forEach(function (sample) {
+          var dd = Math.hypot(sample.x - node.x, sample.y - node.y);
+          if (dd < best) { best = dd; at = sample.d; when = sample.t; }
+        });
+        if (best < 28 && at > 36 && at < samples[samples.length - 1].d - 36) nudges.push({ t: when, node: node, used: false });
+      });
+      return {
+        samples: samples,
+        travel: dur,
+        dur: dur + settle,
+        settle: settle,
+        squash: BUILD.bead.squash == null ? 0.32 : BUILD.bead.squash,
+        nudges: nudges
+      };
+    }
+
+    function rollPoint(rollPlan, time) {
+      var held = Math.min(rollPlan.travel, Math.max(0, time));
+      var samples = rollPlan.samples;
+      if (held <= 0) return samples[0];
+      if (held >= samples[samples.length - 1].t) return samples[samples.length - 1];
+      var i = 1;
+      while (i < samples.length && samples[i].t < held) i++;
+      var a = samples[i - 1];
+      var b = samples[Math.min(i, samples.length - 1)];
+      var u = (held - a.t) / Math.max(0.0001, b.t - a.t);
+      return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+    }
+
+    function placeBead(x, y, sx, sy, history) {
+      bead.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") scale(" + sx.toFixed(3) + " " + sy.toFixed(3) + ")");
+      shadowG.setAttribute("transform", "translate(" + (x + 8).toFixed(1) + " " + (y + 14).toFixed(1) + ")");
+      for (var i = 0; i < trail.length; i++) {
+        var p = history && history[i] ? history[i] : { x: x, y: y };
+        trail[i].setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")");
+      }
+    }
+
+    var homeId = currentId();
+    var roll = null;
+    var beadXY = { x: poly[0].x, y: poly[0].y };
+
+    function parkAt(id) {
+      var node = nodeById(id);
+      drawFrame(total + 0.01);
+      placeBead(node.x, node.y, 1, 1);
+      beadXY = { x: node.x, y: node.y };
+      homeId = node.id;
+      stage.dataset.station = node.id;
+      stage.dataset.chain = "rest";
+    }
+
+    function queueRoll(id, done) {
+      var routePts = pathToStation(beadXY.x, beadXY.y, id);
+      var plan = buildRoll(routePts);
+      plan.id = id;
+      plan.done = done;
+      plan.history = [];
+      plan.pts = routePts;
+      roll = plan;
+      state = "nav";
+      sim = 0;
+    }
+
+    var state = "idle";
+    var sim = 0;
+    var raf = 0;
+    var last = 0;
+    var hidden = false;
+    var clickDone = null;
+    var local = null;
+
+    function finals() {
+      parkAt(homeId || currentId());
+    }
+    function idleNudge(time) {
+      var node = nodeById(homeId || currentId());
+      drawFrame(total + 0.01);
+      var sway = Math.sin(time * 0.65) * 1.5;
+      lineDrift.setAttribute("transform", "translate(" + sway.toFixed(2) + " 0)");
+      var proj = projectPoint(node.x, node.y);
+      var along = Math.abs(proj.b.x - proj.a.x) >= Math.abs(proj.b.y - proj.a.y);
+      var wobble = Math.sin(time * 0.55) * 7;
+      placeBead(node.x + (along ? wobble : 0), node.y + (along ? 0 : wobble), 1, 1);
+      stage.dataset.chain = "idle";
+    }
+
+    function tick(now) {
+      if (hidden) { raf = 0; return; }
+      var dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      if (state === "run") {
+        sim += dt;
+        drawFrame(sim);
+        stage.dataset.chain = "run";
+        if (sim >= total) {
+          lineDrift.removeAttribute("transform");
+          var home = nodeById(currentId());
+          var endp = pointAt(poly, length);
+          beadXY = { x: endp.x, y: endp.y };
+          if (Math.hypot(endp.x - home.x, endp.y - home.y) > 20) {
+            queueRoll(home.id, function () {
+              writeStation(home.id);
+              state = "idle";
+              sim = 0;
+              parkAt(home.id);
+            });
+          } else {
+            writeStation(home.id);
+            state = "idle";
+            sim = 0;
+            parkAt(home.id);
+          }
+        }
+      } else if (state === "idle") {
+        sim += dt;
+        idleNudge(sim);
+        stage.dataset.chain = "idle";
+      } else if (state === "local" && local) {
+        sim += dt;
+        var u = sim / local.dur;
+        if (u >= 1) {
+          state = "idle";
+          sim = 0;
+          finals();
+        } else {
+          finals();
+          var wave = Math.sin(Math.min(1, u) * Math.PI);
+          if (local.node && local.node.actor) {
+            setXform(local.node.actor, local.node.x, local.node.y, 0, 0, 28 * wave, 1 + 0.2 * wave, 1 - 0.12 * wave);
+          }
+          if (local.shape) drawShape(local.shape, local.tx * (local.base + 0.35 * wave), local.ty * (local.base + 0.35 * wave), local.rot * (local.base + 0.35 * wave), wave);
+        }
+      } else if (state === "nav" && roll) {
+        sim += dt;
+        var spot = rollPoint(roll, sim);
+        var settleFor = roll.settle || 0.12;
+        var squashAmt = roll.squash == null ? 0.32 : roll.squash;
+        var squash = sim > roll.travel ? Math.sin(Math.min(1, (sim - roll.travel) / settleFor) * Math.PI) : 0;
+        roll.history.unshift({ x: spot.x, y: spot.y });
+        if (roll.history.length > 8) roll.history.length = 8;
+        var trailPts = [];
+        for (var hi = 0; hi < trail.length; hi++) trailPts.push(roll.history[Math.min(roll.history.length - 1, (hi + 1) * 2)] || spot);
+        placeBead(spot.x, spot.y, 1 + squashAmt * squash, 1 - squashAmt * 0.8 * squash, trailPts);
+        beadXY = { x: spot.x, y: spot.y };
+        roll.nudges.forEach(function (nudge) {
+          if (nudge.used || sim < nudge.t) return;
+          nudge.used = true;
+          nudge.until = sim + 0.22;
+        });
+        model.nodes.forEach(function (node) { if (node.actor) node.actor.removeAttribute("transform"); });
+        roll.nudges.forEach(function (nudge) {
+          if (!nudge.used || sim > nudge.until) return;
+          var k = 1 - (sim - (nudge.until - 0.22)) / 0.22;
+          var s = Math.sin(Math.max(0, k) * Math.PI);
+          setXform(nudge.node.actor, nudge.node.x, nudge.node.y, 0, 0, 0, 1 + 0.28 * s, 1 - 0.16 * s);
+        });
+        stage.dataset.chain = "nav";
+        if (sim >= roll.dur) {
+          var arrived = roll.id;
+          var done = roll.done;
+          homeId = arrived;
+          parkAt(arrived);
+          state = "idle";
+          sim = 0;
+          roll = null;
+          if (done) done();
+        }
+      } else if (state === "click" && local) {
+        sim += dt;
+        var cu = Math.min(1, sim / 0.72);
+        finals();
+        var d0 = local.d0;
+        var d1 = local.d1;
+        var dist = d0 + (d1 - d0) * (cu < 0.75 ? Math.pow(cu / 0.75, 1.2) : 1);
+        var p = pointAt(poly, dist);
+        var sq = cu > 0.7 ? 1.28 : 1;
+        bead.setAttribute("transform", "translate(" + p.x.toFixed(2) + " " + p.y.toFixed(2) + ") scale(" + sq.toFixed(2) + " " + (2 - sq).toFixed(2) + ")");
+        if (local.node && local.node.actor) {
+          var s = Math.sin(Math.min(1, cu) * Math.PI);
+          setXform(local.node.actor, local.node.x, local.node.y, 0, 0, 0, 1 + 0.4 * s, 1 - 0.22 * s);
+        }
+        if (cu >= 1) {
+          var done = clickDone;
+          clickDone = null;
+          state = "idle";
+          finals();
+          if (done) done();
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function startLoop() {
+      if (raf || hidden || reduce) return;
+      last = performance.now();
+      raf = requestAnimationFrame(tick);
+    }
+    function play() {
+      clickDone = null;
+      state = "run";
+      sim = 0;
+      lineDrift.removeAttribute("transform");
+      model.nodes.forEach(function (n) { if (n.actor) n.actor.removeAttribute("transform"); });
+      model.shapes.forEach(function (s) { if (s.actor) s.actor.removeAttribute("transform"); });
+      stage.dataset.chain = "run";
+      if (reduce) { finals(); state = "idle"; return; }
+      drawFrame(0);
+      startLoop();
+    }
+    function onHide() {
+      hidden = document.hidden;
+      if (hidden) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      } else startLoop();
+    }
+    document.addEventListener("visibilitychange", onHide);
+    if (reduce) finals();
+    else if (!BUILD.chainOnFirstVisit && !replayRequested()) {
+      parkAt(currentId());
+      writeStation(currentId());
+      state = "idle";
+      startLoop();
+    } else if (readStation() && readStation() === currentId() && !replayRequested()) {
+      parkAt(currentId());
+      state = "idle";
+      startLoop();
+    } else play();
+
+    return {
+      play: play,
+      seek: function (time) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        state = "run";
+        drawFrame(time);
+        stage.dataset.chain = time >= total ? "rest" : "run";
+      },
+      stop: function () {
+        if (raf) cancelAnimationFrame(raf);
+        document.removeEventListener("visibilitychange", onHide);
+        raf = 0;
+      },
+      localFrom: function (id) {
+        if (reduce || state === "run" || state === "click" || state === "nav") return;
+        var node = null;
+        model.nodes.forEach(function (n) { if (n.id === id) node = n; });
+        if (!node) return;
+        var shape = null;
+        var found = null;
+        events.forEach(function (ev) {
+          if (ev.type === "move" && ev.shape && !shape) {
+            if (!found || Math.hypot(ev.shape.cx0 - node.x, ev.shape.cy0 - node.y) < Math.hypot(shape.cx0 - node.x, shape.cy0 - node.y)) {
+              shape = ev.shape;
+              found = ev;
+            }
+          }
+        });
+        local = found ? { node: node, shape: found.shape, tx: found.tx, ty: found.ty, rot: found.rot, base: 1, dur: 0.8 } : { node: node, shape: null, dur: 0.8 };
+        state = "local";
+        sim = 0;
+        startLoop();
+      },
+      toward: function (id, done) {
+        var node = nodeById(id);
+        if (reduce) {
+          homeId = node.id;
+          parkAt(node.id);
+          writeStation(node.id);
+          if (done) done();
+          return;
+        }
+        if (state === "run") {
+          var endp = pointAt(poly, beadD(sim));
+          beadXY = { x: endp.x, y: endp.y };
+        }
+        clickDone = null;
+        queueRoll(node.id, function () {
+          writeStation(node.id);
+          if (done) done();
+        });
+        startLoop();
+      },
+      settle: function () {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        state = "idle";
+        parkAt(currentId());
+      }
+    };
+  }
+
+  var layoutKey = "";
+  function layout() {
+    var W = document.documentElement.clientWidth;
+    var H = window.innerHeight;
+    var mode = W < NARROW ? "narrow" : "wide";
+    var key = mode + ":" + Math.round(W / 12) + ":" + Math.round(H / 12);
+    if (key === layoutKey) return;
+    layoutKey = key;
+    var rng = mulberry32(seed);
+    var model = mode === "narrow" ? layoutNarrow(W, H, rng) : layoutWide(W, H, rng);
+    render(model, seed);
+    show(currentId(), false);
+  }
+
+  function go(id) {
+    if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    show(id, true);
+  }
+
+  nav.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+    if (!link) return;
+    event.preventDefault();
+    var id = link.getAttribute("href").slice(1);
+    if (!machine) go(id);
+    else machine.toward(id, function () { go(id); });
+  });
+
+  links.forEach(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    link.addEventListener("pointerenter", function () {
+      if (fine && machine) machine.localFrom(id);
+    });
+    link.addEventListener("focus", function () {
+      if (machine) machine.localFrom(id);
+    });
+  });
+
+  window.addEventListener("keydown", function (event) {
+    if (BUILD.replay !== "builder") return;
+    if (event.key !== "r" && event.key !== "R") return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    var tag = event.target && event.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || (event.target && event.target.isContentEditable)) return;
+    if (!machine) return;
+    event.preventDefault();
+    machine.play();
+  });
+
+  window.addEventListener("hashchange", function () { show(currentId(), true); });
+  window.addEventListener("popstate", function () { show(currentId(), true); });
+
+  var resizeTimer = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layout, 60);
+  });
+
+  document.fonts.ready.then(function () {
+      try {
+      layout();
+      document.documentElement.classList.add("is-ready");
+      requestAnimationFrame(function () {
+        pagesRoot.setAttribute("aria-live", "polite");
+      });
+    } catch (err) {
+      document.documentElement.classList.remove("is-woven");
+      console.error(err);
+    }
+  });
+})();
+</script>
+</body>
+</html>

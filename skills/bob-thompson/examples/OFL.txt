@@ -1,0 +1,15 @@
+The sample page inlines three fonts under the SIL Open Font License, Version 1.1.
+
+Rock Salt
+Copyright (c) 2010 by Font Diner, Inc. DBA Sideshow.
+
+Kalam
+Copyright (c) 2014 Indian Type Foundry (info@indiantypefoundry.com).
+
+Outfit
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts).
+
+These fonts are licensed under the SIL Open Font License, Version 1.1.
+The license is available at https://openfontlicense.org and with each
+upstream family. The license does not apply to the drawings or the text
+of the sample page.
